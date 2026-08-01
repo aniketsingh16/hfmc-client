@@ -68,12 +68,12 @@ const EcomerceMiniCart = () => {
                             </h4>
                         </div>
                         <div className="ps-cart__clear-cart">
-                            <a
+                            <button
                                 href="#"
                                 className="ps-btn ps-btn--sm ps-btn--outline"
                                 onClick={(e) => handleRemoveCart(e)}>
                                 Clear all items
-                            </a>
+                            </button>
                         </div>
                     </div>
                     <div className="ps-cart__actions">

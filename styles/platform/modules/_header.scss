@@ -398,22 +398,23 @@ header {
       .header__right {
           display: grid;
           grid-template-columns: 1fr 160px;   // Responsible for ModuleHeaderActions buttons to align right
-  
+        //   grid-template-columns: 1fr auto;
           .header__switchers {
               padding-right: 15px;
           }
   
           .header__actions {
               position: relative;
-  
-              &:before {
-                  content: "";
-                  @include vertical-align();
-                  left: 0;
-                  width: 1px;
-                  height: 26px;
-                  background-color: rgba($color-1st, 0.1);
-              }
+            // Unnecessary divider
+            
+            //   &:before {
+            //       content: "";
+            //       @include vertical-align();
+            //       left: 0;
+            //       width: 1px;
+            //       height: 26px;
+            //       background-color: rgba($color-1st, 0.1);
+            //   }
           }
       }
   

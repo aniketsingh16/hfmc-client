@@ -4,12 +4,13 @@ import Link from "next/link";
 const BreadCrumb = ({ breacrumb }) => {
     return (
         <ul className="breadcrumb">
-            {breacrumb.map((item) => {
+            {breacrumb.map((item, index) => {
+                const key = `${item.text}-${index}`;
                 if (!item.url) {
-                    return <li key={item.id}>{item.text}</li>;
+                    return <li key={key}>{item.text}</li>;
                 } else {
                     return (
-                        <li key={item.text}>
+                        <li key={key}>
                             <Link href={item.url}>
                                 {item.text}
                             </Link>

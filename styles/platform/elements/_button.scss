@@ -114,9 +114,11 @@
 
 
 .ps-btn--primary {
+    box-sizing: border-box;
     border: 1px solid $color-1st;
     background-color: $color-1st;
     color: #fff;
+    
 
     &:hover {
         background-color: $color-orange-new;

@@ -11,7 +11,7 @@ function AppLayout({ children }) {
       <StoreHydration />
       <Providers>{children}</Providers>
       <SanityLive />
-      <Toaster />
+      <Toaster richColors/>
     </ClerkProvider>
   );
 }

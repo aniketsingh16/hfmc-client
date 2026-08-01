@@ -172,7 +172,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Toaster, toast } from 'sonner'
+import { toast } from 'sonner'
 // REMOVED: import { client } from "@/utilities/client"; — no longer writing to Sanity from this form
 
 const FormContact = () => {
@@ -306,7 +306,7 @@ const FormContact = () => {
             </div>
             <div className="ps-form__submit">
                 <button className="ps-btn ps-btn--warning" type="submit">Send enquiry</button>
-                <Toaster position="bottom-center" richColors  />
+                {/* <Toaster position="bottom-center" richColors  /> */}
             </div>
         </div>
         </form>

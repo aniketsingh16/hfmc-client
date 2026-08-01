@@ -1,9 +1,10 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
 const isProtectedRoute = createRouteMatcher([
+  // "/api/webhooks/clerk",
   "/checkout",
   "/orders",
-  "/orders/[id]",
+  "/orders/(.*)", 
   "/checkout/success"
 ]);
 

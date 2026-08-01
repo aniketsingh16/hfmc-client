@@ -15652,8 +15652,9 @@ html .bg--parallax {
     z-index: 100;
     bottom: 95px; /* Adjust as needed */
     right: 20px; /* Adjust as needed */
-    display: inline-block;
+    display: inline-flex;  
     background-color: #25D366; /* WhatsApp green color */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     color: #fff;
     text-decoration: none;
     padding: 10px 20px;
@@ -15667,6 +15668,7 @@ html .bg--parallax {
   .whatsapp-button:hover {
     background-color: #128C7E; /* Darker green on hover */
     color: #fff; /* Change text color on hover */
+    transform: translateY(-1px);
   }
   .whatsapp-button i {
     /* vertical-align: middle; */
@@ -15675,6 +15677,13 @@ html .bg--parallax {
   }
   .whatsapp-button:hover i {
     color: #fff; /* Change icon color on hover */
+  }
+    /* Push it higher on mobile to avoid overlapping the scroll-to-top button */
+  @media (max-width: 768px) {
+    .whatsapp-button {
+      bottom: 125px; /* fallback for browsers that don't support env() */
+      bottom: calc(125px + env(safe-area-inset-bottom)); /* Notch safe for ios devices */
+    }
   }
 
 .welcome_user {

@@ -172,3 +172,12 @@ for product price in subscript: (scss -> platform -> _product.scss)
 }
 
 Header Scroll Issue: stickyHeader function in common-helpers
+
+-> If the user is logged-in, Firstly should be a global state (Zustand) or not. Secondly, If the user is logged-in then
+the query send by him should consist of clerk_id in the contact_submission table otherwise null.
+
+-> shop should be replaced with checkout
+
+useProduct:{thumbnailImages(product)}
+
+className="ps-order-summary__cta"

@@ -114,7 +114,15 @@ const ModuleEcomerceWishlist = ({ source }) => {
 
     function handleRemoveItem(e, productId, productName) {
         e.preventDefault();
-        toast.success(`Product "${productName}" removed from your Wishlist`);
+        // toast.success(`Product "${productName}" removed from your Wishlist`);
+
+        toast.success(`Product "${productName}" removed from your Wishlist`, {
+            style: {
+                background: '#ffffff',
+                color: '#1f2937',
+                border: '1px solid #e5e7eb',
+            },
+            });
         removeItem({ id: productId }, wishlistItems, "wishlist");
     }
 

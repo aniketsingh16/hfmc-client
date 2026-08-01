@@ -425,3 +425,153 @@ export default function useEcomerce() {
         },
     };
 }
+
+
+
+
+// "use client";
+// import { useState } from "react";
+// import { useCookies } from "react-cookie";
+// import { useEcommerceStore } from "@/store/Zustand/useEcommerceStore";
+
+// export default function useEcomerce() {
+//     const setCartItems = useEcommerceStore((state) => state.setCartItems);
+//     const setWishlistItems = useEcommerceStore((state) => state.setWishlistItems);
+//     const [loading, setLoading] = useState(false);
+//     const [cartItemsOnCookie] = useState(null);
+//     const [cookies, setCookie] = useCookies(["cart"]);
+//     const [products, setProducts] = useState([]);
+//     const [wishlistProducts, setWishlistProducts] = useState([]);
+//     const [cartProducts, setCartProducts] = useState([]);
+
+//     return {
+//         loading,
+//         cartItemsOnCookie,
+//         products,
+//         wishlistProducts,
+//         cartProducts,
+
+//         getProducts: (payload, allProducts, group = "") => {
+//             setLoading(true);
+//             if (payload && payload.length > 0) {
+//                 const idsToFind = [];
+//                 payload.forEach(item => idsToFind.push(item.id));
+
+//                 const responseData = allProducts.filter(product => idsToFind.includes(product.id));
+//                 if (responseData && responseData.length > 0) {
+//                     if (group === "cart") {
+//                         let cartItems = responseData;
+//                         payload.forEach((item, index) => {
+//                             if (item.id === cartItems[index].id) {
+//                                 cartItems[index].quantity = item.quantity;
+//                             }
+//                         });
+//                         setCartProducts(cartItems);
+//                     } else {
+//                         setWishlistProducts(responseData);
+//                     }
+//                     setTimeout(function () {
+//                         setLoading(false);
+//                     }, 250);
+//                 } else {
+//                     // Matched IDs returned nothing from allProducts — clear
+//                     // stale state instead of leaving old rows on screen.
+//                     setLoading(false);
+//                     if (group === "cart") {
+//                         setCartProducts([]);
+//                     } else {
+//                         setWishlistProducts([]);
+//                     }
+//                 }
+//             } else {
+//                 setLoading(false);
+//                 // FIX: previously only cleared wishlistProducts, so removing
+//                 // the last cart item left a stale row visible until refresh.
+//                 if (group === "cart") {
+//                     setCartProducts([]);
+//                 } else {
+//                     setWishlistProducts([]);
+//                 }
+//             }
+//         },
+
+//         increaseQty: (payload, currentCart) => {
+//             if (!currentCart) return [];
+//             const cart = currentCart.map((item) =>
+//                 item.id === payload.id
+//                     ? { ...item, quantity: item.quantity + 1 }
+//                     : item
+//             );
+//             setCookie("cart", cart, { path: "/" });
+//             setCartItems(cart);
+//             return cart;
+//         },
+
+//         decreaseQty: (payload, currentCart) => {
+//             if (!currentCart) return [];
+//             const cart = currentCart.map((item) =>
+//                 item.id === payload.id && item.quantity > 1
+//                     ? { ...item, quantity: item.quantity - 1 }
+//                     : item
+//             );
+//             setCookie("cart", cart, { path: "/" });
+//             setCartItems(cart);
+//             return cart;
+//         },
+
+//         // newItem means Product on which we are on
+//         addItem: (newItem, items, group) => {
+//             let newItems;
+//             if (items && items.length > 0) {
+//                 const existItem = items.find((item) => item.id === newItem.id);
+//                 if (existItem) {
+//                     newItems = items.map((item) =>
+//                         item.id === newItem.id && group === "cart"
+//                             ? { ...item, quantity: item.quantity + newItem.quantity }
+//                             : item
+//                     );
+//                 } else {
+//                     newItems = [...items, newItem];
+//                 }
+//             } else {
+//                 newItems = [newItem];
+//             }
+
+//             if (group === "cart") {
+//                 setCookie("cart", newItems, { path: "/" });
+//                 setCartItems(newItems);
+//             }
+//             if (group === "wishlist") {
+//                 setCookie("wishlist", newItems, { path: "/" });
+//                 setWishlistItems(newItems);
+//             }
+
+//             return newItems;
+//         },
+
+//         removeItem: (selectedItem, items, group) => {
+//             const currentItems = items.filter((item) => item.id !== selectedItem.id);
+
+//             if (group === "cart") {
+//                 setCookie("cart", currentItems, { path: "/" });
+//                 setCartItems(currentItems);
+//             }
+//             if (group === "wishlist") {
+//                 setCookie("wishlist", currentItems, { path: "/" });
+//                 setWishlistItems(currentItems);
+//                 setWishlistProducts(currentItems);
+//             }
+//         },
+
+//         removeItems: (group) => {
+//             if (group === "wishlist") {
+//                 setCookie("wishlist", [], { path: "/" });
+//                 setWishlistItems([]);
+//             }
+//             if (group === "cart") {
+//                 setCookie("cart", [], { path: "/" });
+//                 setCartItems([]);
+//             }
+//         },
+//     };
+// }

@@ -353,13 +353,6 @@ function highlightMatch(text = "", query = "") {
     }, []);
 }
 
-/**
- * IMPORTANT: replace this with your project's actual Sanity image URL
- * builder (the one you already use elsewhere, e.g. `import { urlFor } from
- * "@/lib/sanity"` or similar). `product.imageurl` is a raw Sanity image
- * reference object ({ _type: 'image', asset: {...} }) and needs to be
- * resolved to an actual URL string before it can go in an <img src>.
- */
 function resolveImageUrl(product) {
     // return urlFor(product.imageurl).width(80).height(80).url();
     return product?.imageurl?.asset?.url || null; // placeholder fallback
