@@ -1,11 +1,13 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
+// /shop/cart stays public on purpose — a guest should be able to build a
+// cart and only be asked to sign in when they actually place the order
+// (/api/checkout returns a 401 the cart page surfaces as a message).
 const isProtectedRoute = createRouteMatcher([
   // "/api/webhooks/clerk",
-  "/checkout",
+  "/shop/success",
   "/orders",
-  "/orders/(.*)", 
-  "/checkout/success"
+  "/orders/(.*)",
 ]);
 
 export default clerkMiddleware(async (auth, req) => {

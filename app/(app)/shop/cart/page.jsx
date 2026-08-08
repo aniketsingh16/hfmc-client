@@ -8,6 +8,7 @@ import { urlFor } from "@/utilities/client";
 import { useEcommerceStore } from "@/store/Zustand/useEcommerceStore";
 import { calculateCartQuantity } from "@/utilities/ecomerce-helpers";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import "./checkout.scss";
 
 const breadcrumb = [
@@ -87,6 +88,7 @@ export default function CheckoutScreen() {
     const router = useRouter();
     const [currentStep, setCurrentStep] = useState(1);
     const [isTransitioning, setIsTransitioning] = useState(false);
+    const [isPlacingOrder, setIsPlacingOrder] = useState(false);
     const [address, setAddress] = useState({
     firstName: "",
     lastName: "",
@@ -146,29 +148,45 @@ export default function CheckoutScreen() {
 
     async function handleNext() {
     if (currentStep === TOTAL_STEPS) {
+        setIsPlacingOrder(true);
         try {
             const res = await fetch("/api/checkout", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    address
-                    // deliveryMethod,
-                    // paymentMethod,
-                    // cartItems: cartProducts,
-                    // subtotal,
-                    // shippingCost,
-                    // tax,
-                    // total,
+                    address,
+                    deliveryMethod,
+                    paymentMethod,
+                    // Only ids and quantities — the server re-prices the cart
+                    // from Sanity, so sending prices or totals here is pointless.
+                    cartItems: (cartProducts ?? []).map((item) => ({
+                        id: item.id,
+                        quantity: item.quantity || 1,
+                    })),
                 }),
             });
 
-            if (!res.ok) throw new Error("Order submission failed");
+            const data = await res.json();
+
+            if (res.status === 401) {
+                toast.error("Please sign in to place your order.");
+                return;
+            }
+
+            if (!res.ok) {
+                // The API sends a buyer-readable reason (out of stock,
+                // invalid address, item removed from the catalogue).
+                toast.error(data.error || "We couldn't place your order.");
+                return;
+            }
+
             removeItems("cart");
-            router.push("/checkout/success");
-            
+            router.push(`/shop/success?order=${encodeURIComponent(data.orderNumber)}`);
         } catch (err) {
             console.error("Order submission failed:", err);
-            // TODO: show an error toast/message to the user here
+            toast.error("Something went wrong. Please try again.");
+        } finally {
+            setIsPlacingOrder(false);
         }
         return;
     }
@@ -286,8 +304,14 @@ export default function CheckoutScreen() {
                                     }
                                     tax={tax}
                                     total={total}
-                                    ctaLabel={CTA_LABEL[currentStep]}
-                                    ctaDisabled={isCtaDisabled || isTransitioning}
+                                    ctaLabel={
+                                        isPlacingOrder
+                                            ? "Placing order…"
+                                            : CTA_LABEL[currentStep]
+                                    }
+                                    ctaDisabled={
+                                        isCtaDisabled || isTransitioning || isPlacingOrder
+                                    }
                                     onCtaClick={handleNext}
                                     showTerms={currentStep === TOTAL_STEPS}
                                     agreedToTerms={agreedToTerms}

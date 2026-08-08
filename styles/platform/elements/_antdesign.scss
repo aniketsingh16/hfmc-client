@@ -60,7 +60,7 @@
 }
 
 .ant-back-top {
-    right: 30px;
+    right: 25px;
 
     .ps-btn--backtop {
 
@@ -86,11 +86,48 @@
     }
 
     @media screen and (max-width: 480px) {
-        right: 0;
+        // right: 0;
         bottom: 70px;
         .ps-btn--backtop {
             height: 32px;
             width: 32px;
         }
     }
+}
+
+
+// antd v6's BackTop references an `ant-fade` motion its stylesheet never
+// generates, so neither the enter nor leave animation ever completes, the
+// child is never unmounted, and `.ant-back-top:empty { display: none }`
+// can never fire.
+.ant-back-top {
+    .ant-fade-enter,
+    .ant-fade-appear,
+    .ant-fade-leave {
+        animation-duration: 0.2s;
+        animation-fill-mode: both;
+        animation-play-state: paused;
+    }
+
+    .ant-fade-enter.ant-fade-enter-active,
+    .ant-fade-appear.ant-fade-appear-active {
+        animation-name: backtopFadeIn;
+        animation-play-state: running;
+    }
+
+    .ant-fade-leave.ant-fade-leave-active {
+        animation-name: backtopFadeOut;
+        animation-play-state: running;
+        pointer-events: none;
+    }
+}
+
+@keyframes backtopFadeIn {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes backtopFadeOut {
+    0%   { opacity: 1; }
+    100% { opacity: 0; }
 }

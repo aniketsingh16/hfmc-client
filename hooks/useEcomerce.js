@@ -316,34 +316,71 @@ export default function useEcomerce() {
         wishlistProducts,
         cartProducts,
 
-        getProducts: (payload, allProducts, group = "") => {
-            setLoading(true);
-            if (payload && payload.length > 0) {
-                const idsToFind = [];
-                payload.forEach(item => idsToFind.push(item.id));
+        // getProducts: (payload, allProducts, group = "") => {
+        //     setLoading(true);
+        //     if (payload && payload.length > 0) {
+        //         const idsToFind = [];
+        //         payload.forEach(item => idsToFind.push(item.id));
 
-                const responseData = allProducts.filter(product => idsToFind.includes(product.id));
-                if (responseData && responseData.length > 0) {
-                    if (group === "cart") {
-                        let cartItems = responseData;
-                        payload.forEach((item, index) => {
-                            if (item.id === cartItems[index].id) {
-                                cartItems[index].quantity = item.quantity;
-                            }
-                        });
-                        setCartProducts(cartItems);
-                    } else {
-                        setWishlistProducts(responseData);
-                    }
-                    setTimeout(function () {
-                        setLoading(false);
-                    }, 250);
-                }
+        //         const responseData = allProducts.filter(product => idsToFind.includes(product.id));
+        //         if (responseData && responseData.length > 0) {
+        //             if (group === "cart") {
+        //                 let cartItems = responseData;
+        //                 payload.forEach((item, index) => {
+        //                     if (item.id === cartItems[index].id) {
+        //                         cartItems[index].quantity = item.quantity;
+        //                     }
+        //                 });
+        //                 setCartProducts(cartItems);
+        //             } else {
+        //                 setWishlistProducts(responseData);
+        //             }
+        //             setTimeout(function () {
+        //                 setLoading(false);
+        //             }, 250);
+        //         }
+        //     } else {
+        //         setLoading(false);
+        //         setWishlistProducts([]);
+        //     }
+        // },
+        getProducts: (payload, allProducts, group = "") => {
+    setLoading(true);
+
+    if (payload && payload.length > 0) {
+        const idsToFind = payload.map((item) => item.id);
+        const responseData = allProducts.filter((product) =>
+            idsToFind.includes(product.id)
+        );
+
+        if (responseData.length > 0) {
+            if (group === "cart") {
+                const cartItemsWithQty = responseData.map((product) => {
+                    const payloadItem = payload.find((p) => p.id === product.id);
+                    return { ...product, quantity: payloadItem?.quantity ?? 1 };
+                });
+                setCartProducts(cartItemsWithQty);
             } else {
-                setLoading(false);
+                setWishlistProducts(responseData);
+            }
+            setTimeout(() => setLoading(false), 250);
+        } else {
+            setLoading(false);
+            if (group === "cart") {
+                setCartProducts([]);
+            } else {
                 setWishlistProducts([]);
             }
-        },
+        }
+    } else {
+        setLoading(false);
+        if (group === "cart") {
+            setCartProducts([]);
+        } else {
+            setWishlistProducts([]);
+        }
+    }
+},
 
         increaseQty: (payload, currentCart) => {
             if (!currentCart) return [];

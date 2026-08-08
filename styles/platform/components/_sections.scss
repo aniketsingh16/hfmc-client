@@ -116,12 +116,14 @@
         justify-content: center;
         align-items: center;
 
-        li {
+                li {
             margin-right: 20px;
 
             a {
                 font-size: 16px;
-                color: $color-1st;
+                font-weight: 600;
+                color: $color-text;
+                transition: color .2s ease;
             }
 
             &:last-child {
@@ -130,11 +132,55 @@
 
             &.active {
                 a {
-                    font-weight: 600;
-                    text-decoration: underline;
+                    color: $color-1st;
+                    // text-decoration: underline;
+                    text-underline-offset: 4px;
                 }
             }
         }
+        //         li {
+        //     margin-right: 20px;
+
+        //     a {
+        //         position: relative;
+        //         display: inline-block;
+        //         font-size: 16px;
+        //         font-weight: 600;
+        //         color: $color-text;
+        //         text-decoration: none;
+        //         transition: color .4s cubic-bezier(.22, 1, .36, 1);
+
+        //         &::after {
+        //             content: "";
+        //             position: absolute;
+        //             left: 0;
+        //             right: 0;
+        //             bottom: -5px;
+        //             height: 2px;
+        //             border-radius: 2px;
+        //             background-color: $color-1st;
+        //             transform: scaleX(0);
+        //             transform-origin: left center;
+        //             transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+        //         }
+        //     }
+
+        //     &:last-child {
+        //         margin-right: 0;
+        //     }
+
+        //     &.active {
+        //         a {
+        //             color: $color-1st;
+
+        //             &::after {
+        //                 transform: scaleX(1);
+        //             }
+        //         }
+        //     }
+        // }
+
+
     }
 
     .ps-section__header {

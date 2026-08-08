@@ -2,6 +2,23 @@
     .ps-logo {
         display: inline-block;
         margin-bottom: 30px;
+        line-height: 0;
+
+        img {
+            height: 54px;
+            width: auto;
+            max-width: none;
+            max-height: none;
+        }
+    }
+    @media (max-width: 767px) {
+        .ps-logo {
+            margin-bottom: 20px;
+
+            img {
+                height: 44px;
+            }
+        }
     }
 
     .ps-social {

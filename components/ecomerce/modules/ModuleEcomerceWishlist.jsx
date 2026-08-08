@@ -183,9 +183,10 @@ const ModuleEcomerceWishlist = ({ source }) => {
     }
 
     return (
-        <table
-            className="table ps-table ps-table--with-border ps-table--resonsive"
-            id="table-wishlist">
+            <table
+                className="table ps-table ps-table--with-border ps-table--responsive"
+                id="table-wishlist">
+
             <thead>
                 <tr>
                     <th></th>

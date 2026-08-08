@@ -124,6 +124,157 @@
     }
 }
 
+@media (max-width: 991px) {
+    #table-wishlist {
+        display: block;
+        width: 100%;
+        border: none;
+
+        thead { display: none; }
+        tbody { display: block; }
+
+        tbody tr {
+            display: grid;
+            position: relative;
+            grid-template-columns: 88px minmax(0, 1fr) auto;
+            grid-template-areas:
+                "thumb stock stock"
+                "thumb title title"
+                "thumb price action";
+            column-gap: 14px;
+            row-gap: 6px;
+            align-items: center;
+            padding: 16px 2px;
+            border-bottom: 1px solid $color-gray-light;
+
+            &:last-child { border-bottom: none; }
+        }
+
+        tbody tr td:nth-child(2),
+        .ps-product--on-cart {
+            display: contents;
+        }
+
+        tbody tr td {
+            display: block;
+            width: auto;
+            padding: 0;
+            border: none;
+            text-align: left;
+        }
+
+        // remove (x) — pinned to the card's top-right corner, outside the grid
+        tbody tr td:first-child {
+            position: absolute;
+            top: 14px;
+            right: 0;
+            width: auto;
+            padding: 0;
+
+            .ps-cart-item__remove {
+                color: #9aa3b2;
+                font-size: 15px;
+            }
+
+            i { margin-right: 0; }
+        }
+
+        .ps-product__thumbnail {
+            grid-area: thumb;
+            align-self: start;
+            width: 88px;
+            height: 88px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #f5f6f8;
+
+            .ps-product__images { height: 100%; }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+
+                &.second { display: none; }
+            }
+        }
+
+        .ps-product__content {
+            grid-area: title;
+            align-self: start;
+            display: block;
+        }
+
+        .ps-product__title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        // price
+        tbody tr td:nth-child(3) {
+            grid-area: price;
+            width: auto;
+            justify-self: start;
+            margin: 0;
+
+            strong {
+                font-size: 17px;
+                font-weight: 700;
+                color: $color-1st;
+            }
+        }
+
+        // stock badge
+        tbody tr td:nth-child(4) {
+            grid-area: stock;
+            width: auto;
+            align-self: start;
+            justify-self: start;
+            text-align: left;
+            padding: 0 28px 0 0;
+            margin: 0;
+
+            .ps-status, .out-of-stock {
+                display: inline-flex;
+                align-items: center;
+                margin-left: 0;
+                padding-left: 0;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: .05em;
+                text-transform: uppercase;
+            }
+
+            i {
+                margin-right: 3px !important;
+                font-size: 9px;
+            }
+        }
+
+
+        // add to cart
+        tbody tr td:last-child {
+            grid-area: action;
+            width: auto;
+            justify-self: end;
+
+            .ps-btn--sm {
+                display: inline-block;
+                padding: 9px 18px;
+                font-size: 14px;
+                font-weight: 600;
+                line-height: 20px;
+                white-space: nowrap;
+                border-radius: 10px;
+            }
+        }
+    }
+}
+
+
+
 .ps-table--compare {
     @media screen and (min-width: 1200px) {
         tbody {

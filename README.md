@@ -19,3 +19,5 @@ https://claude.ai/share/b1f83c10-6369-43d5-8e73-ea60b46492a3 : Zustand Setup
 
 -> Clerk.js User icon CSS: D:\2026 Projects\healthfirstmedicorp-client\styles\platform\modules\_header.scss
 
+nGrok Local Server: cmd: ngrok http 3000
+

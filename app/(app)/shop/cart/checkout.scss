@@ -59,6 +59,11 @@ $checkout-radius-pill: 999px;
         font-size: 13px;
         font-weight: 500;
         color: $checkout-muted;
+        text-align: center;
+
+        @media screen and (max-width: 575px) {
+            font-size: 11px;
+        }
     }
 
     &__step--active {
@@ -88,6 +93,12 @@ $checkout-radius-pill: 999px;
         height: 2px;
         background: $checkout-border;
         margin-bottom: 22px;
+
+        // Three steps plus two 48px connectors won't sit on one line at
+        // 360px, and a wrapped connector orphaned on its own row looks broken.
+        @media screen and (max-width: 575px) {
+            width: 14px;
+        }
 
         &--completed {
             background: $checkout-orange;
@@ -138,6 +149,16 @@ $checkout-radius-pill: 999px;
     border-radius: $checkout-radius;
     padding: 32px;
 
+    // 32px of padding costs 64px — ~18% of a 360px viewport. Claw it back on
+    // small screens so the content inside has room to breathe.
+    @media screen and (max-width: 767px) {
+        padding: 20px;
+    }
+
+    @media screen and (max-width: 575px) {
+        padding: 16px;
+    }
+
     &--stacked {
         margin-top: 24px;
     }
@@ -154,6 +175,11 @@ $checkout-radius-pill: 999px;
         font-weight: 700;
         color: $checkout-navy;
         margin-bottom: 24px;
+
+        @media screen and (max-width: 575px) {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
     }
 }
 
@@ -518,6 +544,12 @@ $checkout-radius-pill: 999px;
     &__product-price {
         font-size: 13px;
         color: $checkout-muted;
+
+        // Hidden on mobile — the line total is promoted into this slot
+        // instead, so the unit price would just repeat it at qty 1.
+        @media screen and (max-width: 767px) {
+            display: none;
+        }
     }
 
     &__stepper {
@@ -527,6 +559,30 @@ $checkout-radius-pill: 999px;
         background: $checkout-bg-soft;
         border-radius: $checkout-radius-pill;
         padding: 6px 14px;
+
+        // Mobile: drop the pill container and use standalone circular
+        // controls, so the stepper reads as one compact unit on the row.
+        @media screen and (max-width: 767px) {
+            background: none;
+            padding: 0;
+            gap: 10px;
+
+            button {
+                width: 26px;
+                height: 26px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid $checkout-border;
+                border-radius: 50%;
+                color: $checkout-navy;
+                font-size: 15px;
+
+                &:disabled {
+                    color: $checkout-border;
+                }
+            }
+        }
 
         button {
             border: none;
@@ -567,11 +623,28 @@ $checkout-radius-pill: 999px;
         flex-wrap: wrap;
         gap: 16px;
         margin-top: 24px;
+
+        // space-between leaves the wrapped children awkwardly sized — stack
+        // them full-width instead.
+        @media screen and (max-width: 767px) {
+            flex-direction: column;
+            align-items: stretch;
+
+            .ps-btn {
+                text-align: center;
+            }
+        }
     }
 
     &__coupon {
         display: flex;
         gap: 10px;
+
+        // The 220px input + Apply button needs ~320px and this row never
+        // wrapped, so it overflowed independently of the table below ~380px.
+        @media screen and (max-width: 767px) {
+            width: 100%;
+        }
 
         input {
             border: none;
@@ -583,6 +656,121 @@ $checkout-radius-pill: 999px;
 
             &::placeholder {
                 color: $checkout-muted;
+            }
+
+            @media screen and (max-width: 767px) {
+                min-width: 0;
+                flex: 1;
+            }
+        }
+    }
+
+    // -- Mobile: compact single-row item layout ---------------------------
+    // A table can't shrink below its min-content width, and this one floors
+    // at ~470px, which pushed the whole page — header, footer, nav — into
+    // horizontal scroll. Below 768px each row becomes a 3-column grid:
+    //
+    //     [thumb]  Product name that wraps          (x)
+    //     [thumb]  ₹233.00                   (-) 1 (+)
+    //
+    // `display: contents` flattens the td/div wrappers so the thumbnail,
+    // name, price, remove button and stepper all land directly on that grid.
+    // Nothing in the markup changes — only where the pieces get painted.
+    @media screen and (max-width: 767px) {
+        display: block;
+        border-collapse: separate;
+
+        thead {
+            display: none;
+        }
+
+        tbody {
+            display: block;
+            width: 100%;
+        }
+
+        tr {
+            display: grid;
+            grid-template-columns: 64px minmax(0, 1fr) auto;
+            grid-template-areas:
+                "thumb name  remove"
+                "thumb price stepper";
+            column-gap: 14px;
+            row-gap: 6px;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px dashed $checkout-border;
+
+            &:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+        }
+
+        // Flatten the wrappers so their children become items of the row grid.
+        tbody td:first-child,
+        &__product,
+        &__product-body {
+            display: contents;
+        }
+
+        tbody td {
+            padding: 0;
+            border-bottom: none;
+            text-align: left;
+        }
+
+        &__thumb {
+            grid-area: thumb;
+            align-self: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+        }
+
+        &__product-name {
+            grid-area: name;
+            align-self: end;
+            font-size: 14px;
+            line-height: 1.35;
+        }
+
+        // Price column is dropped — the line total below carries the same
+        // figure at qty 1 and stays correct above it.
+        tbody td:nth-child(2) {
+            display: none;
+        }
+
+        tbody td:nth-child(3) {
+            grid-area: stepper;
+            justify-self: end;
+        }
+
+        tbody td:nth-child(4) {
+            grid-area: price;
+            align-self: start;
+
+            strong {
+                font-size: 16px;
+                font-weight: 700;
+                color: $checkout-navy;
+            }
+        }
+
+        .ps-cart-item__remove {
+            grid-area: remove;
+            align-self: start;
+            justify-self: end;
+            color: $checkout-muted;
+            font-size: 16px;
+
+            // .mr-2 on the inner <i> is a Bootstrap !important utility.
+            i {
+                margin-right: 0 !important;
+            }
+
+            &:hover {
+                color: #e0507a;
             }
         }
     }
@@ -628,6 +816,17 @@ $checkout-radius-pill: 999px;
     padding: 28px;
     position: sticky;
     top: 24px;
+
+    // Once the wizard grid collapses (991px) this sits below the main column,
+    // where sticky just pins it to the top mid-scroll. Let it flow normally.
+    @media screen and (max-width: 991px) {
+        position: static;
+        margin-top: 24px;
+    }
+
+    @media screen and (max-width: 575px) {
+        padding: 20px;
+    }
 
     &__heading {
         font-size: 20px;
