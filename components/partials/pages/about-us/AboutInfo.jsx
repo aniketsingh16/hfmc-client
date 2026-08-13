@@ -1,5 +1,20 @@
 import Image from "next/image";
 import React from "react";
+import { Dancing_Script } from "next/font/google";
+
+// Signature face for the director's name. Scoped to this component — delete
+// this import, the const, and the className on the <h4> to revert.
+const signatureFont = Dancing_Script({
+    subsets: ["latin"],
+    weight: ["600"],
+    display: "swap",
+});
+
+// Statically imported rather than referenced by URL: the file lives inside
+// app/, not public/, so it has no public path. The import also gives Next the
+// real width/height, so no dimensions need to be declared below.
+import storyImage from "@/public/static/img/about/about-us.jpg";
+import AboutValues from "@/components/partials/pages/about-us/AboutValues";
 
 const AboutInfo = () => {
     return (
@@ -10,20 +25,35 @@ const AboutInfo = () => {
                 Our Story
             </h3>
             <hr />
-            <div className="ps-block__subtitle">
-                Healthfirst Medicorp is one of India&apos;s leading healthcare and 
-                medical equipments wholesale supplier. We operate across 23 states 
-                and offer a quality range of first aid kits, hospital furniture, and
-                medical equipment known for their low maintenance, high efficiency, 
-                and superior performance. These attributes have helped us surpass our
-                competitors in quality, innovative technology, and ethical business practices.
-                <br />
-                <br />
-                Our director Mr. Ravi Singh, a seasoned professional with over 15 years
-                of experience in the medical industry. With a distinguished background
-                in the Indian Navy, Ravi brings a unique blend of discipline, dedication,
-                and expertise to our company. His leadership and passion for improving 
-                healthcare have been the driving force behind our success.
+            <div className="ps-about__story">
+                <div className="ps-block__subtitle ps-about__story-text">
+                    <p>
+                        <strong>Healthfirst Medicorp</strong> is one of India's leading wholesale suppliers of healthcare
+                         and medical equipment, trusted by hospitals and businesses across 20+ states for genuine,
+                          quality-assured products. Our range spans first aid kits, hospital furniture, and a wide
+                           array of medical equipment each selected for low maintenance, high efficiency, and 
+                           dependable performance. We are steadily expanding our portfolio to include a broader
+                            variety of imported medical products, giving our customers 
+                            access to global quality standards alongside trusted local service.
+                    </p>
+                    <p>
+                        At the helm is our Director, <strong>Mr. Ravi Singh</strong>, a seasoned industry professional
+                         with over 15+ years of experience in the medical equipment sector.
+                          A former officer in the Indian Navy, Ravi brings a rare combination 
+                          of discipline, precision, and integrity to the business. His vision
+                           and unwavering commitment to improving healthcare access continue 
+                           to drive Healthfirst Medicorp's growth and success.
+                    </p>
+                </div>
+
+                <div className="ps-about__story-image">
+                    <Image
+                        src={storyImage}
+                        alt="Healthfirst Medicorp"
+                        sizes="(max-width: 991px) 100vw, 45vw"
+                        placeholder="blur"
+                    />
+                </div>
             </div>
             <br /><br />
             <h3 className="ps-block__title">
@@ -37,10 +67,11 @@ const AboutInfo = () => {
                             <div className="ps-section__thumbnail">
                                 <a className="ps-section__image" href="#">
                                     <Image
-                                        src="/static/img/Director.png"
-                                        height={350}
-                                        width={350}
-                                        alt=""
+                                        src="/static/img/Ravi_Singh.png"
+                                        width={1239}
+                                        height={1269}
+                                        alt="Ravi Singh, Director & Chief Executive Officer"
+                                        sizes="(max-width: 991px) 280px, 350px"
                                     />
                                 </a>
                             </div>
@@ -49,14 +80,16 @@ const AboutInfo = () => {
                                     <h3 className="ps-section__title">
                                         <img src="/static/img/quote-icon.png" alt="" />
                                     </h3>
-                                    At Healthfirst Medicorp, Our mission is to enhance the quality of healthcare 
+                                    At <strong>Healthfirst Medicorp</strong>, Our mission is to enhance the quality of healthcare 
                                     by providing state-of-the-art medical equipments that healthcare professionals 
                                     can rely on. We push the boundaries of excellence in everything we do, so we can
                                     deliver the highest standards products that not only meet but exceed industry 
                                     standards, ensuring the best care for patients.
                                         <hr />
                                 </div>
-                                <h4>Ravi Singh</h4>
+                                <h4 className={`ps-about__signature ${signatureFont.className}`}>
+                                    Ravi Singh
+                                </h4>
                                 <p>Director & Chief Executive Officer</p>
                             </div>
                         </section>
@@ -68,59 +101,7 @@ const AboutInfo = () => {
             <hr />
             </div>    
             <div className="ps-about__extent">
-                <div className="row m-0">
-                    <div className="col-12 col-md-4 p-0">
-                        <div className="ps-block--about">
-                            <div className="ps-block__icon">
-                                <img
-                                    src="/static/img/icon/award-icon-2.png"
-                                    alt=""
-                                />
-                            </div>
-                            <h2>
-                                Quality
-                            </h2>
-                            <div className="ps-block__subtitle">
-                            We are committed to offering only the highest quality
-                            products that ensures safety and reliability.
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col-12 col-md-4 p-0">
-                        <div className="ps-block--about">
-                            <div className="ps-block__icon">
-                                <img
-                                    src="/static/img/icon/dentistry-icon-2.png"
-                                    alt=""
-                                />
-                            </div>
-                            <h2>
-                                Integrity 
-                            </h2>
-                            <div className="ps-block__subtitle">
-                            Our business practices are founded on honesty and transparency,
-                            building trust with our clients.
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col-12 col-md-4 p-0">
-                        <div className="ps-block--about">
-                            <div className="ps-block__icon">
-                                <img
-                                    src="/static/img/icon/toothbrush-icon-2.png"
-                                    alt=""
-                                />
-                            </div>
-                            <h2>
-                                Customer Focus
-                            </h2>
-                            <div className="ps-block__subtitle">
-                            We prioritize our customers, offering personalized services
-                             and support them to find the right solutions.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <AboutValues />
             </div>
         </section>
     );

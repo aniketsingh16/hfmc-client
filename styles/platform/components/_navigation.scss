@@ -20,13 +20,110 @@
         display: flex;
         justify-content: flex-end;
         align-items: center;
+        gap: 20px;
+
+        // The number is a <p>; its default bottom margin would sit it a few
+        // pixels above the Ask AI text in a centred flex row.
+        .ps-text--contact-number {
+            margin-bottom: 0;
+        }
     }
 
     > .container {
         display: grid;
-        grid-template-columns: 1fr 300px;
+        // `auto` rather than a fixed 300px: the right column holds the number
+        // AND the Ask AI trigger, which together exceed 300px.
+        grid-template-columns: 1fr auto;
     }
 }
+
+/* Header Ask AI trigger.
+   Still a <button> — it performs an action rather than navigating, so the
+   element stays correct for keyboard and screen readers — but stripped back to
+   read as text alongside the phone number. */
+.ps-btn--ask-ai {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    white-space: nowrap;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: filter 0.25s ease, opacity 0.25s ease;
+
+    background: #4E50BE; // ← fallback solid color
+    background: radial-gradient(circle farthest-corner at center center, #4E50BE 24%, #15AA8F 100%); // ← updated gradient
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    &__icon {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        display: inline-block;
+
+        background: #4E50BE; // ← same swap here
+        background: radial-gradient(circle farthest-corner at center center, #4E50BE 24%, #15AA8F 100%);
+
+        $sparkle: url("/static/img/icon/sparkles-2.svg");
+        -webkit-mask: $sparkle no-repeat center / contain;
+        mask: $sparkle no-repeat center / contain;
+    }
+
+    &:hover,
+    &:focus-visible {
+        filter: drop-shadow(0 0 6px rgba(78, 80, 190, 0.6)); // ← glow updated to the #4E50BE end
+    }
+}
+   
+// .ps-btn--ask-ai {
+//     display: inline-flex;
+//     align-items: center;
+//     gap: 7px;
+//     flex-shrink: 0;
+//     padding: 0;
+//     font-size: 16px;
+//     font-weight: 400;
+//     letter-spacing: 0.01em;
+//     line-height: 1.2;
+//     white-space: nowrap;
+//     background: none;
+//     border: none;
+//     cursor: pointer;
+
+//     // Gradient text
+//     background-image: linear-gradient(to right, #fb923c, #ef4444, #9333ea);
+//     background-clip: text;
+//     -webkit-background-clip: text;
+//     -webkit-text-fill-color: transparent;
+//     transition: opacity 0.25s ease;
+
+//     &__icon {
+//         width: 16px;
+//         height: 16px;
+//         flex-shrink: 0;
+//         display: inline-block;
+
+//         // Icon gets the same gradient as a background, masked to the sparkle shape
+//         background-image: linear-gradient(to right, #fb923c, #ef4444, #9333ea);
+
+//         $sparkle: url("/static/img/icon/sparkles-2.svg");
+//         -webkit-mask: $sparkle no-repeat center / contain;
+//         mask: $sparkle no-repeat center / contain;
+//     }
+
+//     &:hover,
+//     &:focus-visible {
+//         opacity: 0.85;
+//     }
+// }
 
 .navigation--single {
     position: relative;

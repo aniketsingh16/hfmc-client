@@ -3,12 +3,17 @@ import Link from "next/link";
 import MenuDropdown from "@/components/elements/menu/MenuDropdown";
 import MegaMenu from "@/components/elements/menu/MegaMenu";
 import ModuleMenuHomepages from "@/components/elements/menu/modules/ModuleMenuHomepages";
+import AskAiMenuItem from "@/components/shared/chat/AskAiMenuItem";
 
 const Menu = ({ source, className }) => {
     let menuView;
     if (source) {
         menuView = source.map((item) => {
-            if (item.subMenu) {
+            // Items with an `action` do something rather than navigate, so they
+            // render as a client component with a handler instead of a Link.
+            if (item.action === "chat") {
+                return <AskAiMenuItem item={item} key={item.text} />;
+            } else if (item.subMenu) {
                 return <MenuDropdown source={item} key={item.text} />;
             } else if (item.megaContent) {
                 return <MegaMenu source={item} key={item.text} />;

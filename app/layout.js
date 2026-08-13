@@ -6,19 +6,9 @@ const jost = Jost({
     style: ['normal', 'italic'],
 });
 
-// third party CSS first
-import 'antd/dist/reset.css';
-import "@/public/static/css/bootstrap.min.css";
-import "@/public/static/fonts/feather-font/css/iconfont.css";
-import "@/public/static/fonts/Linearicons/Font/demo-files/demo.css";
-import "@/public/static/fonts/font-awesome/css/font-awesome.min.css";
-import "@/public/static/css/style.min.css";
-import "@/public/static/css/slick.min.css";
-import "@/styles/scss/home.scss";
-import "@/styles/platform/custom.scss";
-import "@/styles/platform/themes/home-one.scss";
-import "@/styles/scss/autocomplete.scss";
-import 'swiper/css';
+// NOTE: storefront CSS (bootstrap, the MyMedi theme, antd reset, icon fonts) is
+// imported in app/(app)/layout.jsx, NOT here. Keeping it out of the root layout
+// is what lets app/(admin) and the Sanity studio render on a clean slate.
 
 export const metadata = {
   title: "Healthfirst Medicorp",

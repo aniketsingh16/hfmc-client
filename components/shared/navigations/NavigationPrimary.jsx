@@ -3,6 +3,7 @@ import ModuleHeaderCategories from "@/components/shared/headers/modules/ModuleHe
 import ModuleHeaderSupplies from "@/components/shared/headers/modules/ModuleHeaderSupplies";
 import Menu from "@/components/elements/menu/Menu";
 import menu from "@/data/menu";
+import AskAiButton from "@/components/shared/chat/AskAiButton";
 
 const NavigationPrimary = () => {
     return (
@@ -18,10 +19,11 @@ const NavigationPrimary = () => {
                     </div>
                 </div>
                 <div className="navigation__right">
-                <p className="ps-text--contact-number">
-                Need Help? <i className="icon-telephone"></i> <strong>+91 73870 86440</strong>
-  
-                </p>
+                    <p className="ps-text--contact-number">
+                        Need Help? <i className="icon-telephone"></i>{" "}
+                        <strong>+91 73870 86440</strong>
+                    </p>
+                    <AskAiButton />
                 </div>
             </div>
         </nav>

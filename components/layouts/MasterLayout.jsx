@@ -10,6 +10,8 @@ import { useCookies } from "react-cookie";
 import NavigationBottom from "@/components/shared/navigations/NavigationBottom";
 import { useEcommerceStore } from "@/store/Zustand/useEcommerceStore";
 import ModuleCustomHead from "@/components/layouts/modules/ModuleCustomHead";
+import RequestCallback from "@/components/shared/modals/RequestCallback";
+import ChatModal from "@/components/shared/chat/ChatModal";
 import Link from "next/link";
 
 const MasterLayout = ({ children }) => {
@@ -64,6 +66,8 @@ const MasterLayout = ({ children }) => {
                 <NavigationBottom />
                 <ModuleDrawerOverlay />
                 <DrawerPrimary />
+                <RequestCallback />
+                <ChatModal />
                 <div id="loader-wrapper">
                     <div className="loader-section section-left"></div>
                     <div className="loader-section section-right"></div>

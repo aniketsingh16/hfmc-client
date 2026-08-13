@@ -181,3 +181,7 @@ the query send by him should consist of clerk_id in the contact_submission table
 useProduct:{thumbnailImages(product)}
 
 className="ps-order-summary__cta"
+
+font-sans {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    }

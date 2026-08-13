@@ -182,19 +182,19 @@ const ModuleProductActions = ({
                         onClick={(e) => handleAddItemToWishlist(e)}>
                         <i className="fa fa-heart-o"></i>
                     </a>
-                    <a
+                    {/* <a
                         href="#"
                         className="ps-product__action"
                         title="Quick view"
                         onClick={(e) => handleShowQuickView(e)}>
                         <i className="fa fa-search"></i>
-                    </a>
+                    </a> */}
                     <a
                         href="#"
                         className="ps-product__action"
                         title="Add to cart"
                         onClick={(e) => handleAddItemToCart(e)}>
-                        <i className="fa fa-shopping-basket"></i>
+                        <i className="fa fa-shopping-cart"></i>
                     </a>
                 </div>
                 <Modal

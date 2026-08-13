@@ -236,7 +236,7 @@ const NavigationBottom = ({ classes, isActive = true }) => {
                     </ActiveLink>
                     <ActiveLink
                         activeClassName="active"
-                        href="/shop/shopping-cart">
+                        href="/shop/cart">
                         <a className="navigation__item cart">
                             <i className="icon-bag2"></i>
                             <span>{cartTotal ? cartTotal : "0"}</span>
