@@ -131,11 +131,11 @@ export default function CreateInvoiceForm({
   }
 
   function pickProduct(key, productId) {
-    const product = products.find((p) => String(p.id) === String(productId));
+    const product = products.find((p) => String(p.productID) === String(productId));
     updateItem(key, {
       productId,
-      name: product?.item ?? "",
-      rate: product?.price ?? 0,
+      name: product?.name ?? "",
+      rate: product?.sellingPrice ?? 0,
     });
   }
 
@@ -297,8 +297,8 @@ export default function CreateInvoiceForm({
                             <em>Select product…</em>
                           </MenuItem>
                           {products.map((product) => (
-                            <MenuItem key={product.id} value={String(product.id)}>
-                              {product.item}
+                            <MenuItem key={product.productID} value={String(product.productID)}>
+                              {product.name}
                             </MenuItem>
                           ))}
                         </TextField>

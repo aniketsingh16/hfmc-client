@@ -7,49 +7,49 @@ import { Result } from "antd";
 const ModuleEcomerceCartItems = ({ ecommerce, cartItems }) => {
     const { increaseQty, decreaseQty, removeItem } = useEcomerce();
 
-    function handleRemoveItem(e, productId) {
+    function handleRemoveItem(e, productID) {
         e.preventDefault();
-        removeItem({ id: productId }, ecommerce.cartItems, "cart");
+        removeItem({ productID: productID }, ecommerce.cartItems, "cart");
     }
 
-    function handleIncreaseItemQty(e, productId) {
+    function handleIncreaseItemQty(e, productID) {
         e.preventDefault();
-        increaseQty({ id: productId }, ecommerce.cartItems);
+        increaseQty({ productID: productID }, ecommerce.cartItems);
     }
 
-    function handleDecreaseItemQty(e, productId) {
+    function handleDecreaseItemQty(e, productID) {
         e.preventDefault();
-        decreaseQty({ id: productId }, ecommerce.cartItems);
+        decreaseQty({ productID: productID }, ecommerce.cartItems);
     }
 
     // View
     let cartItemsViews;
     if (cartItems.length > 0) {
         const items = cartItems.map((item) => (
-            <tr key={item.id}>
+            <tr key={item.productID}>
                 <td>
                     <a
                         className="ps-icon ps-cart-item__remove"
                         href="#"
-                        onClick={(e) => handleRemoveItem(e, item.id)}>
+                        onClick={(e) => handleRemoveItem(e, item.productID)}>
                         <i className="icon-cross mr-2"></i>
                     </a>
                     <ProductOnCart product={item} />
                 </td>
                 <td data-label="price">
-                    <strong>₹{item.price}</strong>
+                    <strong>₹{item.sellingPrice}</strong>
                 </td>
                 <td data-label="quantity">
                     <span className="form-group--number">
                         <button
                             className="up"
                             onClick={(e) =>
-                                handleIncreaseItemQty(e, item.id)
+                                handleIncreaseItemQty(e, item.productID)
                             }></button>
                         <button
                             className="down"
                             onClick={(e) =>
-                                handleDecreaseItemQty(e, item.id)
+                                handleDecreaseItemQty(e, item.productID)
                             }></button>
                         <input
                             className="form-control"
@@ -60,7 +60,7 @@ const ModuleEcomerceCartItems = ({ ecommerce, cartItems }) => {
                     </span>
                 </td>
                 <td data-label="total">
-                    <strong>₹{(item.price * item.quantity).toFixed(2)}</strong>
+                    <strong>₹{(item.sellingPrice * item.quantity).toFixed(2)}</strong>
                 </td>
             </tr>
         ));

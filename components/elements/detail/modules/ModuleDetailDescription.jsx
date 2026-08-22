@@ -15,7 +15,7 @@ const ModuleDetailDescription = ({ product }) => {
                     />
                 </div>
                 <div className="col-12 col-md-6">
-                    <h2 className="ps-title">{product.item}</h2>
+                    <h2 className="ps-title">{product.name}</h2>
                     <div className="ps-subtitle">
                         Just a few seconds to measure your body temperature. Up
                         to 5 users! The battery lasts up to 2 years.

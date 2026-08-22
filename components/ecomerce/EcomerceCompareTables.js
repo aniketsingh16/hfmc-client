@@ -25,9 +25,9 @@ const EcomerceCompareTables = ({ ecommerce, products }) => {
     let tableView;
     if (products && products.length > 0) {
         const items = products.map((item) => (
-            <tr key={item.id}>
+            <tr key={item.productID}>
                 <td>
-                    <Link href="/product/[pid]" as={`/product/${item.id}`} legacyBehavior>
+                    <Link href="/product/[pid]" as={`/product/${item.productID}`} legacyBehavior>
                         <strong>
                             <a>{item.name}</a>
                         </strong>
@@ -44,7 +44,7 @@ const EcomerceCompareTables = ({ ecommerce, products }) => {
                 <td>10 × 10 × 10 cm</td>
                 <td>Red, Navy</td>
                 <td>MED-2021</td>
-                <td>${item.price}</td>
+                <td>${item.sellingPrice}</td>
                 <td>
                     <a
                         className="ps-btn ps-btn--orange ps-btn--sm mb-1"
@@ -55,7 +55,7 @@ const EcomerceCompareTables = ({ ecommerce, products }) => {
                     <a
                         className="ps-btn ps-btn--primary ps-btn--sm"
                         href="#"
-                        onClick={(e) => handleRemoveItem(e, item.id)}>
+                        onClick={(e) => handleRemoveItem(e, item.productID)}>
                         Remove
                     </a>
                 </td>

@@ -8,21 +8,20 @@ import ModuleProductImages from "@/components/elements/products/modules/ModulePr
 const ProductWithAvailable = ({ product }) => {
     const { price, onSale } = useProduct();
 
+    // Matches the route at app/(app)/products/[slug] — plural, keyed by slug.
+    const href = `/products/${product.slug?.current}`;
+
     return (
         <div className="ps-product ps-product--grid">
             <div className="ps-product__thumbnail">
-                <Link href="/product/[id]" as={`/product/${product.id}`} legacyBehavior>
-                    <a className="ps-product__overlay"></a>
-                </Link>
+                <Link href={href} className="ps-product__overlay" />
                 <ModuleProductImages product={product} />
                 <ModuleProductActions product={product} />
                 {onSale(product)}
             </div>
             <div className="ps-product__content">
                 <h4 className="ps-product__title">
-                    <Link href="/product/[id]" as={`/product/${product.id}`} legacyBehavior>
-                        <a>{product.name}</a>
-                    </Link>
+                    <Link href={href}>{product.name}</Link>
                 </h4>
                 {price(product)}
                 <ModuleProductRating />

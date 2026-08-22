@@ -10,7 +10,7 @@ const ModuleDetailTopInformation = ({ product }) => {
     return (
         <header className="ps-product__top-info">
             <div className="ps-product__categories">{product.company}</div>
-            <h1 className="ps-product__title">{product.item}</h1>
+            <h1 className="ps-product__title">{product.name}</h1>
             <div className="ps-product__rating">
                 <Rating />
                 <span className="ml-20">(1 review)</span>

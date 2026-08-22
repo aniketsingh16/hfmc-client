@@ -26,7 +26,7 @@ const ModuleHeaderSocialLinks = () => {
     ];
     // Views
     let linksView = links.map((item) => (
-        <li key={item.id}>
+        <li key={item.productID}>
             <Link href="/" legacyBehavior>
                 <a>
                     <i className={item.classes}></i>

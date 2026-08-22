@@ -44,7 +44,7 @@ const RelatedProducts = ({ collectionSlug }) => {
                     return (
                         <div
                             className="col-xl-3 col-lg-4 col-sm-3 col-6"
-                            key={item.id}>
+                            key={item.productID}>
                             <Product product={item} />
                         </div>
                     );

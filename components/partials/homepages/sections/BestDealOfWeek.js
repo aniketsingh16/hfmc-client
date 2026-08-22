@@ -22,7 +22,7 @@ const BestDealOfWeek = ({ collectionSlug }) => {
     if (!loading) {
         if (productItems && productItems.length > 0) {
             const items = productItems.map((item) => (
-                <SwiperSlide key={item.id}>
+                <SwiperSlide key={item.productID}>
                     <ProductWithAvaiable product={item} />
                 </SwiperSlide>
             ));

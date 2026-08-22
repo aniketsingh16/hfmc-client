@@ -31,7 +31,7 @@ const ModuleDetailColors = ({ simple = false }) => {
     const sizesView = sizes.map((item) => (
         <a
             className={item.id === active.id ? "active" : ""}
-            key={item.id}
+            key={item.productID}
             onClick={(e) => handleSetActiveSize(e, item)}>
             {!simple ? item.text : item.simple}
         </a>

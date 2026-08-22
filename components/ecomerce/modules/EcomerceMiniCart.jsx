@@ -19,7 +19,8 @@ const EcomerceMiniCart = () => {
 
     function handleRemoveItem(e, productId) {
         e.preventDefault();
-        removeItem({ id: productId }, cartItems, "cart");
+        removeItem({ productID: productId }, cartItems, "cart");
+
     }
 
     function handleCloseDrawer(e) {
@@ -44,14 +45,14 @@ const EcomerceMiniCart = () => {
             cartAmountView = calculateAmount(cartProducts);
             cartQuantityView = calculateCartQuantity(cartProducts);
             const items = cartProducts.map((item) => (
-                <div className="ps-cart__item" key={item.id}>
+                <div className="ps-cart__item" key={item.productID}>
                     <ProductOnCart product={item}>
                         <p className="ps-product__meta">
                             <span>{item.quantity} x item</span>
                             <a
                                 href="#"
                                 className="ps-product__remove-item"
-                                onClick={(e) => handleRemoveItem(e, item.id)}>
+                                onClick={(e) => handleRemoveItem(e, item.productID)}>
                                 <strong>Remove </strong>
                             </a>
                         </p>

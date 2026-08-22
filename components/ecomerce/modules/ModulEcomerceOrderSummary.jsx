@@ -16,11 +16,11 @@ const ModulEcomerceOrderSummary = ({ ecommerce }) => {
     if (products && products.length > 0) {
         amountView = calculateAmount(products);
         cartItemsView = products.map((item) => (
-            <div className="ps-checkout__row ps-product" key={item.id}>
+            <div className="ps-checkout__row ps-product" key={item.productID}>
                 <div className="ps-product__name">
                     <span>{item.name}</span> x <span>{item.quantity}</span>
                 </div>
-                <div className="ps-product__price">${item.price}</div>
+                <div className="ps-product__price">${item.sellingPrice}</div>
             </div>
         ));
     } else {

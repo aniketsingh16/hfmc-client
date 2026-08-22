@@ -17,13 +17,13 @@ const ProductList = ({ product }) => {
                 <div className="ps-product__content">
                     <div className="ps-product__categories">
                         <Link href="/shop" legacyBehavior>
-                            <a>{product.item}</a>
+                            <a>{product.name}</a>
                         </Link>
                     </div>
                     <h4 className="ps-product__title">
                         <Link
                             href="/product/[id]"
-                            as={`/product/${product.id}`} legacyBehavior>
+                            as={`/product/${product.productID}`} legacyBehavior>
                             <a>{product.name}</a>
                         </Link>
                     </h4>

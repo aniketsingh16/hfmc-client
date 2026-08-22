@@ -37,7 +37,7 @@ const DetailDefault = ({ product }) => {
                     <ModuleProductDetailDescription product={product} />
                     {/* {price(product)} */}
                     {/* {product.price} */}
-                    <ProductPrice  price={product.price} />
+                    <ProductPrice discountedPrice={product.sellingPrice} mrp={product.mrp} />
                     <div className="ps-product__variants">
                         {/* <ModuleDetailColors />
                         <ModuleDetailSizes /> */}

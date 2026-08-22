@@ -153,14 +153,14 @@ export function SPGetProductThumbailImages(product, size) {
 
 export function SPGetProductPrice(product) {
     let view;
-    if (product.sale_price) {
+    if (product.sellingPrice) {
         view = (
             <p className="ps-product__price sale">
                 <span>£</span>
-                {formatCurrency(product.price)}
+                {formatCurrency(product.mrp)}
                 <del className="ml-1">
                     <span>£</span>
-                    {formatCurrency(product.sale_price)}
+                    {formatCurrency(product.sellingPrice)}
                 </del>
             </p>
         );
@@ -168,7 +168,7 @@ export function SPGetProductPrice(product) {
         view = (
             <p className="ps-product__price">
                 <span>£</span>
-                {formatCurrency(product.price)}
+                {formatCurrency(product.mrp)}
             </p>
         );
     }
@@ -182,7 +182,7 @@ export function SPGetProductBadges(product) {
         items.push(product.badge);
     }
 
-    if (product.sale_price) {
+    if (product.mrp) {
         items.push('sale');
     }
     if (items.length > 0) {

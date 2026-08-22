@@ -1,15 +1,14 @@
 import { formatCurrency, formatPrice } from "@/lib/utils";
 
-const ProductPrice = ({ price, sale_price }) => {
-    sale_price = 638;
-    if (sale_price) {
+const ProductPrice = ({ discountedPrice, mrp }) => {
+    if (discountedPrice) {
         return (
             <p className="ps-product__price sale">
                 <span className="price__currency">₹</span>
-                {formatPrice(sale_price)}
+                {formatPrice(discountedPrice)}
                 <del className="ml-2">
                     <span className="price__currency">₹</span>
-                    {formatPrice(price)}
+                    {formatPrice(mrp)}
                 </del>
             </p>
         );
@@ -18,7 +17,7 @@ const ProductPrice = ({ price, sale_price }) => {
     return (
         <p className="ps-product__price">
             <span className="price__currency">₹</span>
-            {formatPrice(price)}
+            {formatPrice(mrp)}
         </p>
     );
 };

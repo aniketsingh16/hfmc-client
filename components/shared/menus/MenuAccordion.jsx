@@ -19,22 +19,22 @@ const MenuAccordion = ({ data, classes = "menu" }) => {
                     return (
                         <li
                             className={`menu__item menu__item--has-children ${
-                                isOpen === item.id || item.active === true
+                                isOpen === item.productID || item.active === true
                                     ? "active"
                                     : ""
                             }`}
-                            key={item.id}>
+                            key={item.productID}>
                             <a
                                 href="#"
                                 className="menu__toggle"
-                                onClick={(e) => handleToggleAccordion(item.id)}>
+                                onClick={(e) => handleToggleAccordion(item.productID)}>
                                 <span className="menu__text">{item.text}</span>
                                 <i className="icon-chevron-down menu__icon--down" />
                             </a>
                             <Collapse
                                 elementType="div"
                                 isOpen={
-                                    item.id === isOpen || item.active === true
+                                    item.productID === isOpen || item.active === true
                                         ? true
                                         : false
                                 }
@@ -51,22 +51,22 @@ const MenuAccordion = ({ data, classes = "menu" }) => {
                     return (
                         <li
                             className={`menu__item menu__item--has-children has-mega-menu ${
-                                isOpen === item.id || item.active === true
+                                isOpen === item.productID || item.active === true
                                     ? "active"
                                     : ""
                             }`}
-                            key={item.id}>
+                            key={item.productID}>
                             <a
                                 href="#"
                                 className="menu__toggle"
-                                onClick={(e) => handleToggleAccordion(item.id)}>
+                                onClick={(e) => handleToggleAccordion(item.productID)}>
                                 <span className="menu__text">{item.text}</span>
                                 <i className="icon-chevron-down menu__icon--down" />
                             </a>
                             <Collapse
                                 elementType="div"
                                 isOpen={
-                                    item.id === isOpen || item.active === true
+                                    item.productID === isOpen || item.active === true
                                         ? true
                                         : false
                                 }
@@ -83,15 +83,15 @@ const MenuAccordion = ({ data, classes = "menu" }) => {
                     return (
                         <li
                             className={`menu__item menu__item--has-children ${
-                                isOpen === item.id || item.active === true
+                                isOpen === item.productID || item.active === true
                                     ? "active"
                                     : ""
                             }`}
-                            key={item.id}>
+                            key={item.productID}>
                             <a
                                 href="#"
                                 className="menu__toggle"
-                                onClick={(e) => handleToggleAccordion(item.id)}>
+                                onClick={(e) => handleToggleAccordion(item.productID)}>
                                 <span className="menu__text">
                                     {item.heading}
                                 </span>
@@ -100,7 +100,7 @@ const MenuAccordion = ({ data, classes = "menu" }) => {
                             <Collapse
                                 elementType="div"
                                 isOpen={
-                                    item.id === isOpen || item.active === true
+                                    item.productID === isOpen || item.active === true
                                         ? true
                                         : false
                                 }
@@ -116,7 +116,7 @@ const MenuAccordion = ({ data, classes = "menu" }) => {
                 } else {
                     if (item.title) {
                         return (
-                            <li className="menu__title" key={item.id}>
+                            <li className="menu__title" key={item.productID}>
                                 <span>{item.text}</span>
                             </li>
                         );

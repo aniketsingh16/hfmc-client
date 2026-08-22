@@ -185,3 +185,6 @@ className="ps-order-summary__cta"
 font-sans {
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     }
+
+
+^^  <Link href={`/product/${product.id}`}>{product.name}</Link>  in ProductOnCart

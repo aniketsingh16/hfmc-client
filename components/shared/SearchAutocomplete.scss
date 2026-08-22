@@ -20,9 +20,14 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
   transition: border-color 0.15s ease;
 
-  &.focused {
-    border-color: #3b82f6;
+    &.focused {
+    border-color: transparent;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      linear-gradient(to right, #4E50BE, #15AA8F) border-box;
+      // radial-gradient(circle farthest-corner at center center, #4E50BE 24%, #15AA8F 100%) border-box;
   }
+
 }
 
 .search-icon {

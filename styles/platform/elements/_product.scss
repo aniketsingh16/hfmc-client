@@ -468,6 +468,7 @@
             font-size: 20px;
         }
         .ps-product__price {
+            
             font-size: 30px;
 
             &.sale {
@@ -1223,9 +1224,11 @@
             img {
                 max-height: 70px;
                 width: auto;
+                height: auto;
                 border: 1px solid transparent;
                 transition: all 0.4s ease;
             }
+
 
             &:last-child {
                 margin-bottom: 0;
@@ -1251,7 +1254,9 @@
 
         img {
             width: 100%;
+            height: auto;
         }
+
 
         .slick-arrow {
             @include vertical-align();
@@ -1667,6 +1672,12 @@
         .ps-product__price {
             margin-bottom: 30px;
             font-size: 30px;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none; 
+
         }
 
         .ps-product__sharing {

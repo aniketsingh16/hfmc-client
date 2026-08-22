@@ -96,13 +96,13 @@ export const allProductsType = defineType({
   type: 'document',
   fields: [
     defineField({
-      name: 'id',
-      title: 'Id',
+      name: 'productID',
+      title: 'Product ID',
       type: 'string',
     }),
     defineField({
-      name: 'item',
-      title: 'Item',
+      name: 'name',
+      title: 'Product Name',
       type: 'string',
     }),
     defineField({
@@ -110,13 +110,14 @@ export const allProductsType = defineType({
       title: 'Slug',
       type: 'slug',
       options: {
-        source: 'name',
+        source: 'name', // must match the actual field name
         maxLength: 90,
       },
+      validation: Rule => Rule.required(),
     }),
     defineField({
       name: 'company',
-      title: 'Company',
+      title: 'Product Company',
       type: 'string',
     }),
     defineField({
@@ -151,14 +152,22 @@ export const allProductsType = defineType({
       to: [{ type: 'category' }],
     }),
     defineField({
-      name: 'price',
-      title: 'Price',
+      name: 'sellingPrice',
+      title: 'Selling Price / Discounted Price',
       type: 'number',
+      validation: Rule => Rule.required().positive().precision(2),
+    }),
+    defineField({
+      name: 'mrp',
+      title: 'MRP (Maximum Retail Price)',
+      type: 'number',
+      validation: Rule => Rule.positive().greaterThan(Rule.valueOfField('sellingPrice')),
     }),
     defineField({
       name: 'rating',
-      title: 'Rating',
+      title: 'Product Rating',
       type: 'number',
+      validation: Rule => Rule.min(1).max(5).integer(),
     }),
     defineField({
       name: 'stock',
@@ -167,12 +176,12 @@ export const allProductsType = defineType({
     }),
     defineField({
       name: 'instock',
-      title: 'Instock',
+      title: 'Stock / Out-of-Stock',
       type: 'boolean',
     }),
     defineField({
       name: 'featured',
-      title: 'Featured',
+      title: 'Featured Product',
       type: 'boolean',
     }),
     defineField({

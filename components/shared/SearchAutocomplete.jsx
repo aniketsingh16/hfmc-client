@@ -3,123 +3,19 @@ import React, { useState, useRef, useEffect, useMemo } from "react";
 import "./SearchAutocomplete.scss";
 import { useRouter } from "next/navigation";
 
-const products = [
-  {
-    _createdAt: '2026-06-13T09:50:45Z',
-    _id: '1aaa44fd-25ea-4750-b692-bd62431e285e',
-    _rev: 'gtu5GbgWFmPyh6rWLLNh6z',
-    _system: { base: [Object] },
-    _type: 'allProducts',
-    _updatedAt: '2026-07-17T14:54:46Z',
-    additionalInformation: [ [Object], [Object], [Object] ],
-    bulletDescription: [ 'sadsad', 'asdsadsa' ],
-    category: {
-      _id: '666b33d6-7d4b-46d7-874e-b9e1150c77b0',
-      name: 'Manikins',
-      slug: null
-    },
-    company: 'Perfora',
-    description: "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).",
-    featured: true,
-    id: '67',
-    images: [ [Object], [Object], [Object], [Object] ],
-    imageurl: { _type: 'image', asset: [Object] },
-    instock: false,
-    item: 'Water Flosser',
-    price: 233,
-    rating: 3,
-    slug: { _type: 'slug', current: 'water-flosser' },
-    stock: 4
-  },
-  {
-    _createdAt: '2026-06-13T09:48:49Z',
-    _id: '1b223939-eacf-45e9-b1b0-7de4eb75f5d9',
-    _rev: 'V4bwA4WXpMSvjp6CQVPDNN',
-    _system: { base: [Object] },
-    _type: 'allProducts',
-    _updatedAt: '2026-07-11T19:46:41Z',
-    category: {
-      _id: '409a7bda-28fd-465c-818c-5592e6ca3e59',
-      name: 'AED',
-      slug: null
-    },
-    company: 'aed',
-    description: 'fgdsfgdsfgdffgdfg',
-    featured: true,
-    id: '43',
-    images: [ [Object] ],
-    imageurl: { _type: 'image', asset: [Object] },
-    instock: true,
-    item: 'CPR Manikin',
-    price: 23423.24,
-    rating: 4,
-    slug: { _type: 'slug', current: 'cpr-manikin' },
-    stock: 5
-  },
-  {
-    _createdAt: '2026-07-17T19:18:44Z',
-    _id: '6810495b-a18d-43cd-84fb-b31553b8ad12',
-    _rev: '5vm5rM9WBmPOGGMXKFC7j2',
-    _system: { base: [Object] },
-    _type: 'allProducts',
-    _updatedAt: '2026-07-17T19:21:36Z',
-    bulletDescription: [ 'Digital thermometer with battery', 'Smart AI sensers' ],
-    category: {
-      _id: '666b33d6-7d4b-46d7-874e-b9e1150c77b0',
-      name: 'Manikins',
-      slug: null
-    },
-    company: 'Apollo',
-    description: 'Lorem Ispum',
-    featured: true,
-    id: '44',
-    images: [ [Object], [Object] ],
-    imageurl: { _type: 'image', asset: [Object] },
-    instock: true,
-    item: 'Digital Thermometer',
-    price: 455.25,
-    rating: 5,
-    slug: { _type: 'slug', current: 'digital-thermometer' },
-    stock: 56
-  },
-  {
-    _createdAt: '2026-07-11T07:20:30Z',
-    _id: 'e858cbc1-c152-4108-b8a1-8fbc552229be',
-    _rev: 'syee4bPabaYBFmMKialdfg',
-    _system: { base: [Object] },
-    _type: 'allProducts',
-    _updatedAt: '2026-07-11T22:47:28Z',
-    category: {
-      _id: '409a7bda-28fd-465c-818c-5592e6ca3e59',
-      name: 'AED',
-      slug: null
-    },
-    company: 'Philips',
-    description: 'csdcscsdc',
-    featured: true,
-    id: '34',
-    imageurl: { _type: 'image', asset: [Object] },
-    instock: true,
-    item: 'Wheelchair',
-    price: 4265.23,
-    rating: 1,
-    slug: { _type: 'slug', current: 'wheel-chair' }
-  }
-]
-
 function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 // Wrap matched substring(s) in <mark>, case-insensitive
 function highlight(text, query) {
+  if (!text) return "";
   if (!query) return text;
   const re = new RegExp(escapeRegex(query), "gi");
   return text.replace(re, (m) => `<mark>${m}</mark>`);
 }
 
-
-export default function SearchAutocomplete({ medicines = products, onSelect }) {
+export default function SearchAutocomplete({ products = [], onSelect }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
@@ -133,13 +29,13 @@ export default function SearchAutocomplete({ medicines = products, onSelect }) {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return medicines.filter(
+    return (products ?? []).filter(
       (m) =>
-        m.item.toLowerCase().includes(q) ||
-        m.category.name.toLowerCase().includes(q) ||
-        m.company.toLowerCase().includes(q)
+        m?.name?.toLowerCase().includes(q) ||
+        m?.category?.name?.toLowerCase().includes(q) ||
+        m?.company?.toLowerCase().includes(q)
     );
-  }, [query, medicines]);
+    }, [query, products]);
 
   // Reset active index whenever the result set changes
   useEffect(() => {
@@ -182,7 +78,7 @@ export default function SearchAutocomplete({ medicines = products, onSelect }) {
   function selectResult(index) {
     const item = results[index];
     if (!item) return;
-    setQuery(item.item);
+    setQuery(item.name);
     setIsOpen(false);
     if (onSelect) {
       onSelect(item);
@@ -269,7 +165,7 @@ export default function SearchAutocomplete({ medicines = products, onSelect }) {
           ) : (
             results.map((m, i) => (
               <a
-                key={m.item}
+                key={m.name}
                 href={`/products/${m.slug?.current || ""}`} // real destination as fallback
                 ref={i === activeIndex ? activeItemRef : null}
                 className={`result-item ${i === activeIndex ? "active" : ""}`}
@@ -283,13 +179,13 @@ export default function SearchAutocomplete({ medicines = products, onSelect }) {
                   <span className="result-title-row">
                     <span
                       className="result-title"
-                      dangerouslySetInnerHTML={{ __html: highlight(m.item, query) }}
+                      dangerouslySetInnerHTML={{ __html: highlight(m.name, query) }}
                     />
                   </span>
                   <span
                     className="result-subtitle"
                     dangerouslySetInnerHTML={{
-                      __html: `${highlight(m.category.name, query)} &nbsp;&middot;&nbsp; ${m.company}`,
+                      __html: `${highlight(m.category?.name ?? "", query)} &nbsp;&middot;&nbsp; ${m.company ?? ""}`,
                     }}
                   />
                 </span>

@@ -25,7 +25,7 @@ const ModuleShopSortBy = () => {
         },
     ];
     const viewItems = sortByItems.map((item) => (
-        <Menu.Item key={item.id}>
+        <Menu.Item key={item.productID}>
             <a href="#">{item.text}</a>
         </Menu.Item>
     ));

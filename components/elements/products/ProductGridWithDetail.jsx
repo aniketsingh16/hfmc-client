@@ -22,7 +22,7 @@ const ProductGridWithDetail = ({ product }) => {
                     </Link>
                 </div>
                 <h4 className="ps-product__title">
-                    <Link href="/product/[pid]" as={`/product/${product.id}`} legacyBehavior>
+                    <Link href="/product/[pid]" as={`/product/${product.productID}`} legacyBehavior>
                         <a>{product.name}</a>
                     </Link>
                 </h4>

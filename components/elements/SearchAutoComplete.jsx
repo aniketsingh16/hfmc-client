@@ -14,23 +14,23 @@ export default function SearchAutocomplete({ allProducts }) {
 
     const lower = searchText.toLowerCase();
     const matches = allProducts.filter((product) =>
-      product.item?.toLowerCase().includes(lower)
+      product.name?.toLowerCase().includes(lower)
     );
 
     return matches.slice(0, 10).map((product) => ({
-      value: product.item,
-      id: product.id,
+      value: product.name,
+      id: product.productID,
       label: (
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           {product.imageurl && (
             <img
               src={urlFor(product.imageurl).width(32).height(32).url()}
-              alt={product.item}
+              alt={product.name}
               style={{ width: 32, height: 32, objectFit: "cover" }}
             />
           )}
-          <span>{product.item}</span>
-          <span style={{ marginLeft: "auto", color: "#888" }}>₹{product.price}</span>
+          <span>{product.name}</span>
+          <span style={{ marginLeft: "auto", color: "#888" }}>₹{product.sellingPrice}</span>
         </div>
       ),
     }));

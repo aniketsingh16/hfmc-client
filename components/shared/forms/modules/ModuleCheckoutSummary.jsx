@@ -26,7 +26,7 @@ const ModuleCheckoutSummary = ({ cart }) => {
                         {item.title}
                         <span>x{item.quantity}</span>
                     </strong>
-                    <small>£{item.price}</small>
+                    <small>£{item.sellingPrice}</small>
                 </a>
             </Link>
         ));

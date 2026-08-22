@@ -12,12 +12,12 @@ const ProductOnCart = ({ product, children, simple = false }) => {
         return (
             <div className="ps-product--on-cart simple">
                 <div className="ps-product__thumbnail">
-                    <Link href={`/product/${product.id}`} className="ps-product__overlay"></Link>
+                    <Link href={`/product/${product.productID}`} className="ps-product__overlay"></Link>
                     <ModuleProductImages product={product} />
                 </div>
                 <div className="ps-product__content">
                     <h4 className="ps-product__title">
-                        <Link href={`/product/${product.id}`}>{product.item}</Link>
+                        <Link href={`/product/${product.productID}`}>{product.name}</Link>
                     </h4>
                 </div>
             </div>
@@ -27,12 +27,12 @@ const ProductOnCart = ({ product, children, simple = false }) => {
     return (
         <div className="ps-product--on-cart">
             <div className="ps-product__thumbnail">
-                <Link href={`/product/${product.id}`} className="ps-product__overlay"></Link>
+                <Link href={`/product/${product.productID}`} className="ps-product__overlay"></Link>
                 <ModuleProductImages product={product} />
             </div>
             <div className="ps-product__content">
                 <h4 className="ps-product__title">
-                    <Link href={`/product/${product.slug.current}`}>{product.item}</Link>
+                    <Link href={`/product/${product.slug.current}`}>{product.name}</Link>
                 </h4>
                 {price(product)}
                 {children}

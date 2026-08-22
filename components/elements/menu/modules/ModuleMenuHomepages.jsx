@@ -20,7 +20,7 @@ const DemoItem = ({ source }) => (
 
 const ModuleMenuHomepages = () => {
     const items = menu.homepage_demos.map((item) => {
-        return <DemoItem source={item} key={item.id} />;
+        return <DemoItem source={item} key={item.productID} />;
     });
     return <div className="ps-block--menu-demos">{items}</div>;
 };

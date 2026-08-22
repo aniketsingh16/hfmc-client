@@ -394,7 +394,7 @@ const FormSearchHeader = ({ allProducts = [] }) => {
         }
         const lower = keyword.toLowerCase();
         return allProducts
-            .filter((product) => product.item?.toLowerCase().includes(lower))
+            .filter((product) => product.name?.toLowerCase().includes(lower))
             .slice(0, 8);
     }, [keyword, allProducts]);
 
@@ -494,7 +494,7 @@ const FormSearchHeader = ({ allProducts = [] }) => {
 
                               return (
                                   <a
-                                      key={product.id}
+                                      key={product.productID}
                                       href="#"
                                       data-index={index}
                                       className={`hfm-autocomplete__item${
@@ -509,7 +509,7 @@ const FormSearchHeader = ({ allProducts = [] }) => {
                                   >
                                       <span className="hfm-autocomplete__item-thumb">
                                           {imageUrl ? (
-                                              <img src={imageUrl} alt={product.item} />
+                                              <img src={imageUrl} alt={product.name} />
                                           ) : (
                                               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                                   <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -521,7 +521,7 @@ const FormSearchHeader = ({ allProducts = [] }) => {
                                       <span className="hfm-autocomplete__item-body">
                                           <span className="hfm-autocomplete__item-title-row">
                                               <span className="hfm-autocomplete__item-title">
-                                                  {highlightMatch(product.item, keyword)}
+                                                  {highlightMatch(product.name, keyword)}
                                               </span>
                                               {product.category?.name && (
                                                   <span className="hfm-autocomplete__badge">
@@ -536,9 +536,9 @@ const FormSearchHeader = ({ allProducts = [] }) => {
                                           )}
                                       </span>
                                       <span className="hfm-autocomplete__item-trailing">
-                                          {typeof product.price === "number" && (
+                                          {typeof product.sellingPrice === "number" && (
                                               <span className="hfm-autocomplete__price">
-                                                  &#8377;{product.price}
+                                                  &#8377;{product.sellingPrice}
                                               </span>
                                           )}
                                           <span

@@ -689,7 +689,7 @@ export default function CheckoutScreen() {
     const subtotal = useMemo(() => {
         if (!cartProducts?.length) return 0;
         return cartProducts.reduce(
-            (sum, item) => sum + item.price * (item.quantity || 1),
+            (sum, item) => sum + item.sellingPrice * (item.quantity || 1),
             0
         );
     }, [cartProducts]);
@@ -1099,12 +1099,12 @@ function OrderSummarySidebar({
                     <p className="ps-order-summary__empty">Loading cart&hellip;</p>
                 ) : cartProducts?.length > 0 ? (
                     cartProducts.map((item) => (
-                        <div className="ps-order-summary__item" key={item.id}>
+                        <div className="ps-order-summary__item" key={item.productID}>
                             <div className="ps-order-summary__item-thumb">
                                 {item.imageurl?.asset?.url ? (
                                     <img
                                         src={item.imageurl.asset.url}
-                                        alt={item.item}
+                                        alt={item.name}
                                     />
                                 ) : (
                                     <i className="fa fa-image"></i>
@@ -1115,10 +1115,10 @@ function OrderSummarySidebar({
                             </div>
                             <div className="ps-order-summary__item-body">
                                 <span className="ps-order-summary__item-name">
-                                    {item.item}
+                                    {item.name}
                                 </span>
                                 <span className="ps-order-summary__item-price">
-                                    &#8377;{item.price}
+                                    &#8377;{item.sellingPrice}
                                 </span>
                             </div>
                         </div>

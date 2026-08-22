@@ -37,7 +37,7 @@ const FormSearchHeader = ({ allProducts = [] }) => {
         }
         const lower = keyword.toLowerCase();
         return allProducts
-            .filter((product) => product.item?.toLowerCase().includes(lower))
+            .filter((product) => product.name?.toLowerCase().includes(lower))
             .slice(0, 8);
     }, [keyword, allProducts]);
 
@@ -149,7 +149,7 @@ const FormSearchHeader = ({ allProducts = [] }) => {
               >
                   {matches.map((product, index) => (
                       <li
-                          key={product.id}
+                          key={product.productID}
                           onClick={() => handleSelectProduct(product)}
                           onMouseDown={(e) => e.preventDefault()}
                           style={{
@@ -169,7 +169,7 @@ const FormSearchHeader = ({ allProducts = [] }) => {
                               e.currentTarget.style.color = "#1f2937";
                           }}
                       >
-                          {product.item}
+                          {product.name}
                       </li>
                   ))}
               </ul>,

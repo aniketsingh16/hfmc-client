@@ -119,7 +119,7 @@ export default function CheckoutScreen() {
     const subtotal = useMemo(() => {
         if (!cartProducts?.length) return 0;
         return cartProducts.reduce(
-            (sum, item) => sum + item.price * (item.quantity || 1),
+            (sum, item) => sum + item.sellingPrice * (item.quantity || 1),
             0
         );
     }, [cartProducts]);
@@ -160,7 +160,7 @@ export default function CheckoutScreen() {
                     // Only ids and quantities — the server re-prices the cart
                     // from Sanity, so sending prices or totals here is pointless.
                     cartItems: (cartProducts ?? []).map((item) => ({
-                        id: item.id,
+                        productID: item.productID,
                         quantity: item.quantity || 1,
                     })),
                 }),
@@ -427,14 +427,14 @@ function StepCart({ cartProducts, loading, onIncreaseQty, onDecreaseQty, onRemov
                     {cartProducts.map((item) => {
                         const quantity = item.quantity || 1;
                         return (
-                            <tr key={item.id}>
+                            <tr key={item.productID}>
                                 <td>
                                     <div className="ps-cart-table__product">
                                         <button
                                             type="button"
                                             className="ps-icon ps-cart-item__remove"
-                                            aria-label={`Remove ${item.item}`}
-                                            onClick={() => onRemoveItem({ id: item.id })}>
+                                            aria-label={`Remove ${item.name}`}
+                                            onClick={() => onRemoveItem({ productID: item.productID })}>
                                             <i className="icon-cross mr-2"></i>
                                         </button>
 
@@ -442,7 +442,7 @@ function StepCart({ cartProducts, loading, onIncreaseQty, onDecreaseQty, onRemov
                                             {item.imageurl ? (
                                                 <img
                                                     src={urlFor(item.imageurl)}
-                                                    alt={item.item}
+                                                    alt={item.name}
                                                 />
                                             ) : (
                                                 <i className="fa fa-image"></i>
@@ -450,16 +450,16 @@ function StepCart({ cartProducts, loading, onIncreaseQty, onDecreaseQty, onRemov
                                         </div>
                                         <div className="ps-cart-table__product-body">
                                             <span className="ps-cart-table__product-name">
-                                                {item.item}
+                                                {item.name}
                                             </span>
                                             <span className="ps-cart-table__product-price">
-                                                &#8377;{item.price}
+                                                &#8377;{item.sellingPrice}
                                             </span>
                                         </div>
                                     </div>
                                 </td>
                                 <td>
-                                    <strong>&#8377;{item.price}</strong>
+                                    <strong>&#8377;{item.sellingPrice}</strong>
                                 </td>
                                 <td>
                                     <div className="ps-cart-table__stepper">
@@ -468,7 +468,8 @@ function StepCart({ cartProducts, loading, onIncreaseQty, onDecreaseQty, onRemov
                                             aria-label="Decrease quantity"
                                             disabled={quantity <= 1}
                                             onClick={() =>
-                                                onDecreaseQty({ id: item.id })
+                                                onDecreaseQty({ productID: item.productID })
+
                                             }>
                                             &#8722;
                                         </button>
@@ -477,7 +478,7 @@ function StepCart({ cartProducts, loading, onIncreaseQty, onDecreaseQty, onRemov
                                             type="button"
                                             aria-label="Increase quantity"
                                             onClick={() =>
-                                                onIncreaseQty({ id: item.id })
+                                                onIncreaseQty({ productID: item.productID })
                                             }>
                                             &#43;
                                         </button>
@@ -485,7 +486,7 @@ function StepCart({ cartProducts, loading, onIncreaseQty, onDecreaseQty, onRemov
                                 </td>
                                 <td>
                                     <strong>
-                                        &#8377;{(item.price * quantity).toFixed(2)}
+                                        &#8377;{(item.sellingPrice * quantity).toFixed(2)}
                                     </strong>
                                 </td>
                             </tr>

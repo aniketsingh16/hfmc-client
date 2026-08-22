@@ -228,6 +228,16 @@ const gallerySetting = {
     prevArrow: <PrevArrow />,
 };
 
+// Sanity encodes real pixel dimensions in the asset ref: image-<id>-<w>x<h>-<ext>.
+// Passing them as width/height lets the browser reserve the box before load.
+function imageDimensions(image) {
+    const ref = image?.asset?._ref ?? image?._ref;
+    const match = /-(\d+)x(\d+)-[a-z]+$/.exec(ref ?? "");
+    if (!match) return {};
+    return { width: Number(match[1]), height: Number(match[2]) };
+}
+
+
 const ModuleDetailThumbnail = ({ product, vertical = true }) => {
     // const galleryCarousel = useRef(null);
     // const variantCarousel = useRef(null);
@@ -252,27 +262,44 @@ const ModuleDetailThumbnail = ({ product, vertical = true }) => {
     const [gallery, setGallery] = useState(null);
     const [variant, setVariant] = useState(null);
 
-    const productImages = product?.images ?? [];
+    const productImages = (product?.images ?? []).filter((image) => image?.asset);
+
 
     useEffect(() => {
         setGallery(galleryCarousel.current);
         setVariant(variantCarousel.current);
     }, [product]);
 
-    // Views
     let variantCarouselView, imagesView, galleryImagesView;
     if (productImages.length > 0) {
-        imagesView = productImages.map((item) => (
-            <div className="item" key={item._key}>
-                <img src={urlFor(item).url()} alt={product.item} />
-            </div>
-        ));
-        galleryImagesView = productImages.map((item) => (
-            <div className="item" key={item._key}>
-                <img src={urlFor(item).url()} alt={product.item} />
-            </div>
-        ));
+        imagesView = productImages.map((item) => {
+            const { width, height } = imageDimensions(item);
+            return (
+                <div className="item" key={item._key}>
+                    <img
+                        src={urlFor(item).url()}
+                        alt={product.name}
+                        width={width}
+                        height={height}
+                    />
+                </div>
+            );
+        });
+        galleryImagesView = productImages.map((item) => {
+            const { width, height } = imageDimensions(item);
+            return (
+                <div className="item" key={item._key}>
+                    <img
+                        src={urlFor(item).url()}
+                        alt={product.name}
+                        width={width}
+                        height={height}
+                    />
+                </div>
+            );
+        });
     }
+
 
     if (vertical) {
         variantCarouselView = (

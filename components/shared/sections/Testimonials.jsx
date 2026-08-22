@@ -1,8 +1,10 @@
+"use client";
+
 import React from "react";
 import NextArrow from "@/components/elements/carousel/NextArrow";
 import PrevArrow from "@/components/elements/carousel/PrevArrow";
 import Slider from "react-slick";
-import Rating from "@/components/elements/Rating";
+// import Rating from "@/components/elements/Rating";
 // import testimonials from "@/public/static/data/testimonials.json";
 import TestimonialItem from "@/components/elements/TestimonialItem";
 
@@ -96,6 +98,7 @@ const containerSetting = {
             breakpoint: 480,
             settings: {
                 slidesToShow: 1,
+                
                 slidesToScroll: 1,
                 dots: true,
                 arrows: false,
@@ -104,8 +107,7 @@ const containerSetting = {
     ],
 };
 
-const Testimonials = ({ container = false,testimonials }) => {
-    console.log("Testimonials ",testimonials)
+const Testimonials = ({ container = false, testimonials = [] }) => {
     const items = testimonials.map((item, index) => (
         <div className="ps-carousel__item" key={index}>
             <TestimonialItem source={item} />
@@ -151,16 +153,3 @@ const Testimonials = ({ container = false,testimonials }) => {
 };
 
 export default Testimonials;
-
-// export const getServerSideProps = async () => {
-//     const query = '*[_type == "reviews"]'
-//     // const query = '*[_type == "allProducts"]';
-
-//     const testimonials = await client.fetch(query)
-//     console.log("Dataa: ", testimonials)
-//     return {
-//         props : {
-//             testimonials,
-//         },
-//     }
-// }

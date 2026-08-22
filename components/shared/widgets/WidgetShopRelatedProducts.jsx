@@ -16,7 +16,7 @@ const WidgetShopRelatedProducts = () => {
     let productsView;
     if (productItems && productItems.length > 0) {
         productsView = productItems.map((item) => (
-            <Product product={item} key={item.id} />
+            <Product product={item} key={item.productID} />
         ));
     } else {
         if (loading) {

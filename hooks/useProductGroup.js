@@ -23,7 +23,7 @@ export default function useProductGroup() {
                 // IF source.length < 0, then no products part in Latest Products 
                 if (source && source.length > 0) {
                     const items = source.map((item) => (
-                        <SwiperSlide key={item.id}>
+                        <SwiperSlide key={item.productID}>
                             {/* // Product Container/Grid */}
                             <Product product={item} />
                         </SwiperSlide>
@@ -50,7 +50,7 @@ export default function useProductGroup() {
             if (!loading) {
                 if (source && source.length > 0) {
                     const items = source.map((item) => (
-                        <div className="ps-layout__item" key={item.id}>
+                        <div className="ps-layout__item" key={item.productID}>
                             <Product product={item} />
                         </div>
                     ));
@@ -85,7 +85,7 @@ export default function useProductGroup() {
             if (!loading) {
                 if (source && source.length > 0) {
                     const items = source.map((item) => (
-                        <div className="ps-layout__item" key={item.id}>
+                        <div className="ps-layout__item" key={item.productID}>
                             <ProductGridWithDetail product={item} />
                         </div>
                     ));
@@ -123,7 +123,7 @@ export default function useProductGroup() {
             if (!loading) {
                 if (source && source.length > 0) {
                     const items = source.map((item) => (
-                        <div className="ps-layout__item" key={item.id}>
+                        <div className="ps-layout__item" key={item.productID}>
                             <ProductList product={item} />
                         </div>
                     ));

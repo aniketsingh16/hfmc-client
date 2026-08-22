@@ -317,7 +317,7 @@ header {
       .header__actions {
           margin: 0;
           padding: 0;
-          gap: px;
+          gap: 6px;
           list-style-type: none;
           display: flex;
           justify-content: flex-end;
@@ -401,16 +401,18 @@ header {
   width: 100% !important;
 }
   
-      .header__left {
-          .header__toggle-btn {
-              display: none;
-          }
-      }
+        .header__left {
+            .header__toggle-btn {
+                display: none;
+            }
+        }
     
-      .header__right {
-          display: grid;
-          grid-template-columns: 1fr 160px;   // Responsible for ModuleHeaderActions buttons to align right
-        //   grid-template-columns: 1fr auto;
+        .header__right {
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+          padding-right: 20px;
+
           .header__switchers {
               padding-right: 15px;
           }

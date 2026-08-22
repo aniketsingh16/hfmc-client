@@ -49,19 +49,19 @@ const BlogSidebar = ({ collectionSlug, column }) => {
         viewPostItems = posts.map((item) => {
             if (column === '3') {
                 return (
-                    <div className=" col-md-4 col-sm-6" key={item.id}>
+                    <div className=" col-md-4 col-sm-6" key={item.productID}>
                         <ArticleGrid post={item} />
                     </div>
                 );
             } else if (column === '4') {
                 return (
-                    <div className="col-lg-3 col-md-4 col-sm-6" key={item.id}>
+                    <div className="col-lg-3 col-md-4 col-sm-6" key={item.productID}>
                         <ArticleGrid post={item} />
                     </div>
                 );
             } else {
                 return (
-                    <div className="col-md-6" key={item.id}>
+                    <div className="col-md-6" key={item.productID}>
                         <ArticleGrid post={item} />
                     </div>
                 );

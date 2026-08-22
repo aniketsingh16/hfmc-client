@@ -123,12 +123,12 @@ const ModuleEcomerceWishlist = ({ source }) => {
                 border: '1px solid #e5e7eb',
             },
             });
-        removeItem({ id: productId }, wishlistItems, "wishlist");
+        removeItem({ productID: productId }, wishlistItems, "wishlist");
     }
 
     function handleAddItemToCart(e, product) {
         e.preventDefault();
-        addItem({ id: product.id, quantity: 1 }, cartItems, "cart");
+        addItem({ productID: product.productID, quantity: 1 }, cartItems, "cart");
         toggleDrawer(true);
     }
 
@@ -136,12 +136,12 @@ const ModuleEcomerceWishlist = ({ source }) => {
     let wishlistItemsViews;
     if (source && source.length > 0) {
         const items = source.map((item) => (
-            <tr key={item.id}>
+            <tr key={item.productID}>
                 <td>
                     <a
                         className="ps-icon ps-cart-item__remove"
                         href="#"
-                        onClick={(e) => handleRemoveItem(e, item.id, item.item)}>
+                        onClick={(e) => handleRemoveItem(e, item.productID, item.name)}>
                         <i className="icon-cross mr-2"></i>
                     </a>
                     
@@ -150,7 +150,7 @@ const ModuleEcomerceWishlist = ({ source }) => {
                     <ProductOnCart product={item} simple={true} />
                 </td>
                 <td>
-                    <strong>₹{item.price}</strong>
+                    <strong>₹{item.sellingPrice}</strong>
                 </td>
                 <td>
                     <div>

@@ -1,30 +1,35 @@
-// import { ProductGallerySkeleton } from "@/components/app/ProductGallerySkeleton";
-// import { ProductInfoSkeleton } from "@/components/app/ProductInfoSkeleton";
+import "./loading.scss";
 
-// export default function ProductLoading() {
-//   return (
-//     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900">
-//       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-//         <div className="grid gap-8 lg:grid-cols-2">
-//           {/* Image Gallery */}
-//           <ProductGallerySkeleton />
+export default function Loading() {
+    return (
+        <div className="ps-page ps-page--product">
+            <div className="container">
+                <div className="pd-skeleton row">
+                    <div className="col-12 col-md-5">
+                        <div className="pd-skeleton__bar pd-skeleton__main-image" />
+                        <div className="pd-skeleton__thumbs">
+                            <div className="pd-skeleton__bar pd-skeleton__thumb" />
+                            <div className="pd-skeleton__bar pd-skeleton__thumb" />
+                            <div className="pd-skeleton__bar pd-skeleton__thumb" />
+                            <div className="pd-skeleton__bar pd-skeleton__thumb" />
+                        </div>
+                    </div>
 
-//           {/* Product Info */}
-//           <ProductInfoSkeleton />
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
+                    <div className="col-12 col-md-7 pd-skeleton__info">
+                        <div className="pd-skeleton__bar pd-skeleton__title" />
+                        <div className="pd-skeleton__bar pd-skeleton__meta" />
+                        <div className="pd-skeleton__bar pd-skeleton__price" />
 
-import React from 'react'
+                        <div className="pd-skeleton__bar pd-skeleton__line" />
+                        <div className="pd-skeleton__bar pd-skeleton__line" />
+                        <div className="pd-skeleton__bar pd-skeleton__line" />
+                        <div className="pd-skeleton__bar pd-skeleton__line" />
+                        <div className="pd-skeleton__bar pd-skeleton__line" />
 
-const loading = () => {
-  return (
-    <div>
-      sdfdsaf
-    </div>
-  )
+                        <div className="pd-skeleton__bar pd-skeleton__button" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
 }
-
-export default loading

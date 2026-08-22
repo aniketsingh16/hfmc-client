@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import useGetProducts from "@/hooks/useGetProducts";
 import useProductGroup from "@/hooks/useProductGroup";
-import { client } from "@/utilities/client";
 
 const categories = [
     {
@@ -85,13 +84,11 @@ const categories = [
       
 const TopSellers =  ({ categoriesProducts }) => {
     
-    // const data = await getCategoriesData()
-    console.log("AAAAAAAAAAAAAAA",categoriesProducts)
     const { loading, productItems, getProductsByCollection } = useGetProducts();
     const { withCarousel } = useProductGroup();
     const [selectedCategory, setSelectedCategory] = useState(categories[0]);
     const [productsNew, setProductsNew] = useState([])
-    console.log("selected-category", productsNew)
+    // console.log("selected-category", productsNew)
 
     function categoriesData(selectedCategory) {
         const filteredProducts = categoriesProducts.filter(product => product.category.name === selectedCategory);

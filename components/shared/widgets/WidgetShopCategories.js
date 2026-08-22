@@ -32,7 +32,7 @@ const WidgetShopCategories = () => {
     if (!loading) {
         if (categories && categories.length > 0) {
             categoriesView = categories.map((item) => (
-                <li key={item.id}>
+                <li key={item.productID}>
                     <Link href={`/category/${item.slug}`} legacyBehavior>
                         <a
                             className={`ps-link--line ${

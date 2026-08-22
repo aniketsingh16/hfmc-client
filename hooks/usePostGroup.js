@@ -29,7 +29,7 @@ export default function usePostGroup() {
             if (!loading) {
                 if (source && source.length > 0) {
                     const items = source.map((item) => (
-                        <div className={handleGetColumn(columns)} key={item.id}>
+                        <div className={handleGetColumn(columns)} key={item.productID}>
                             <ArticleGrid post={item} />
                         </div>
                     ));
@@ -60,7 +60,7 @@ export default function usePostGroup() {
             if (!loading) {
                 if (source && source.length > 0) {
                     const items = source.map((item) => (
-                        <div className="ps-layout__item" key={item.id}>
+                        <div className="ps-layout__item" key={item.productID}>
                             <ArticleList post={item} />
                         </div>
                     ));
@@ -92,7 +92,7 @@ export default function usePostGroup() {
             if (!loading) {
                 if (source && source.length > 0) {
                     const items = source.map((item) => (
-                        <div className="ps-layout__item" key={item.id}>
+                        <div className="ps-layout__item" key={item.productID}>
                             <ArticleStandard post={item} />
                         </div>
                     ));

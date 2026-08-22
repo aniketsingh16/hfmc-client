@@ -72,7 +72,7 @@ const HeaderDefault = ({ classes = "", products }) => {
                     <div className="header__center">
                         <div className="ps-header__search">
                             {/* <FormSearchHeader allProducts={products}/> */}
-                            <SearchAutocomplete />
+                            <SearchAutocomplete products={products} />
                         </div>
                     </div>
                     <div className="header__right">

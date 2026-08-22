@@ -10,7 +10,10 @@ export const ProductsProvider = ({ children }) => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const allProducts = await client.fetch('*[_type == "allProducts"]');
+        const allProducts = await client.fetch(`*[_type == "allProducts"]{
+          ...,
+          category->{ _id, "name": coalesce(name, title), slug }
+        }`);
         setProducts(allProducts);
       } catch (error) {
         console.error('Error fetching products:', error);

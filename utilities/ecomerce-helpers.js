@@ -9,7 +9,7 @@ import React from "react";
 
 export function calculateAmount(obj) {
     return Object.values(obj)
-        .reduce((acc, { quantity, price }) => acc + quantity * price, 0)
+        .reduce((acc, { quantity, sellingPrice }) => acc + quantity * sellingPrice, 0)
         .toFixed(2);
 }
 

@@ -11,6 +11,8 @@ import LatestProducts from "@/components/partials/homepages/sections/LatestProdu
 import TopSellers from "@/components/partials/homepages/sections/TopSellers";
 import PromotionSecureInformation from "@/components/shared/sections/PromotionSecureInformation";
 import BestDealOfWeek from "@/components/partials/homepages/sections/BestDealOfWeek";
+import Testimonials from "@/components/shared/sections/Testimonials";
+import BrandStrip from "@/components/shared/sections/BrandStrip";
 
 export default async function Home() {
 
@@ -28,7 +30,10 @@ export default async function Home() {
   const { data: categories } = await sanityFetch({
     query: `*[_type == "category"]`
   })
-
+    const { data: testimonials } = await sanityFetch({
+    query: `*[_type == "reviews"]`
+  })
+console.log(testimonials)
   console.log(products)
   return (
     <Container
@@ -37,6 +42,7 @@ export default async function Home() {
     >
       <main id="homepage-one">
        <HomeOneTopBanners />
+       
          {/* <HomeOnePromotions /> */}
         {/* <LatestProducts products={products} /> */}
         <TopSellers categoriesProducts={products} /> 
@@ -47,7 +53,8 @@ export default async function Home() {
         
         {/* <HomeOnePromotionsTwo /> */}
         <FeaturedProducts featured_products={products} />
-        {/* <Testimonials testimonials={testimonials} /> */}
+        <BrandStrip />
+        <Testimonials testimonials={testimonials} />
         <FollowInstagram /> 
         <Subscribe /> 
       </main>

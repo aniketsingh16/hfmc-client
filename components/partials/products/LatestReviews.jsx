@@ -33,7 +33,7 @@ const LatestReviews = () => {
         },
     ];
     const reviewsView = reviews.map((item) => (
-        <div className="ps-block__item" key={item.id}>
+        <div className="ps-block__item" key={item.productID}>
             <p>{item.text}</p>
             <h5>Mark J.</h5>
             <Rating />

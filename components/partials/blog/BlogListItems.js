@@ -41,7 +41,7 @@ const BlogGrid = ({ collectionSlug }) => {
     let viewPostItems;
     if (!loading && posts) {
         viewPostItems = posts.map((item) => {
-            return <ArticleList post={item} key={item.id} />;
+            return <ArticleList post={item} key={item.productID} />;
         });
     }
 

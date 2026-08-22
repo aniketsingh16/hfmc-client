@@ -39,7 +39,7 @@ const ShopGridItems = ({ queries }) => {
                 return (
                     <div
                         className="col-xl-3 col-lg-4 col-md-3 col-sm-6 col-6"
-                        key={item.id}>
+                        key={item.productID}>
                         <Product product={item} />
                     </div>
                 );

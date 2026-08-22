@@ -65,14 +65,14 @@ export default function useProduct() {
         },
         price: (payload) => {
             let view;
-            if (payload.sale_price) {
+            if (payload.sellingPrice) {
                 view = (
                     <p className="ps-product__price sale">
                         <span>₹</span>
-                        {formatCurrency(payload.sale_price)}
+                        {formatCurrency(payload.sellingPrice)}
                         <del className="ml-2">
                             <span>₹</span>
-                            {formatCurrency(payload.price)}
+                            {formatCurrency(payload.mrp)}
                         </del>
                     </p>
                 );
@@ -80,7 +80,7 @@ export default function useProduct() {
                 view = (
                     <p className="ps-product__price">
                         <span>₹</span>
-                        {formatCurrency(payload.price)}
+                        {formatCurrency(payload.mrp)}
                     </p>
                 );
             }
@@ -94,7 +94,7 @@ export default function useProduct() {
                         return (
                             <span
                                 className="ps-product__badge hot"
-                                key={item.id}>
+                                key={item.productID}>
                                 Hot
                             </span>
                         );
@@ -103,7 +103,7 @@ export default function useProduct() {
                         return (
                             <span
                                 className="ps-product__badge new"
-                                key={item.id}>
+                                key={item.productID}>
                                 New
                             </span>
                         );
@@ -112,7 +112,7 @@ export default function useProduct() {
                         return (
                             <span
                                 className="ps-product__badge sale"
-                                key={item.id}>
+                                key={item.productID}>
                                 Sale
                             </span>
                         );
@@ -122,21 +122,21 @@ export default function useProduct() {
             }
             return view;
         },
-        onSale: (payload) => {
-            let view = null;
-            if (payload.sale_price && payload.on_sale) {
-                const discountPercent = (
-                    ((payload.sale_price - payload.price) / payload.price) *
-                    100
-                ).toFixed(0);
-                view = (
-                    <span className="ps-product__on-sale">
-                        -{discountPercent}%
-                    </span>
-                );
-            }
-            return view;
-        },
+            onSale: (payload) => {
+                let view = null;
+                if (payload.mrp && payload.sellingPrice && payload.mrp > payload.sellingPrice) {
+                    const discountPercent = Math.round(
+                        ((payload.mrp - payload.sellingPrice) / payload.mrp) * 100
+                    );
+                    view = (
+                        <span className="ps-product__on-sale">
+                            -{discountPercent}%
+                        </span>
+                    );
+                }
+                return view;
+            },
+
         brand: (payload) => {
             let view;
             if (payload.company) {

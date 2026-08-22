@@ -18,10 +18,10 @@ const MAX_QTY_PER_LINE = 99;
 
 // `allProducts` is the live Sanity document type; `id` is its own string
 // field (not Sanity's `_id`), which is what the cart stores.
-const PRODUCTS_BY_IDS = `*[_type == "allProducts" && id in $ids]{
-  id,
-  item,
-  price,
+const PRODUCTS_BY_IDS = `*[_type == "allProducts" && productID  in $ids]{
+  productID,
+  name,
+  sellingPrice,
   stock
 }`;
 
@@ -143,11 +143,11 @@ export async function POST(req) {
 
         for (const [id, quantity] of requested) {
             const product = byId.get(id);
-            const price = Number(product.price);
+            const price = Number(product.sellingPrice);
 
             if (!Number.isFinite(price) || price < 0) {
                 return Response.json(
-                    { error: `"${product.item}" is not priced correctly. Please contact us.` },
+                    { error: `"${product.name}" is not priced correctly. Please contact us.` },
                     { status: 409 }
                 );
             }
@@ -157,7 +157,7 @@ export async function POST(req) {
             if (typeof product.stock === "number" && product.stock < quantity) {
                 outOfStock.push({
                     id,
-                    name: product.item,
+                    name: product.name,
                     available: product.stock,
                     requested: quantity,
                 });
@@ -166,7 +166,7 @@ export async function POST(req) {
 
             lines.push({
                 productId: id,
-                productName: product.item,
+                productName: product.name,
                 unitPrice: money(price),
                 quantity,
                 lineTotal: money(price * quantity),

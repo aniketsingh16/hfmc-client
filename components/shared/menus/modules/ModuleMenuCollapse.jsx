@@ -23,10 +23,10 @@ const ModuleMenuCollapse = (data) => {
                         <ul className={`sub-menu ${collapseState}`}>
                             {data.subMenu.map((subItem) => {
                                 if (subItem.subMenu) {
-                                    return <ModuleMenuCollapse data={subItem.subMenu} key={subItem.id} />;
+                                    return <ModuleMenuCollapse data={subItem.subMenu} key={subItem.productID} />;
                                 } else {
                                     return (
-                                        <li key={subItem.id}>
+                                        <li key={subItem.productID}>
                                             <a href="#">
                                                 <span>{subItem.text}</span>
                                             </a>

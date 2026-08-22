@@ -30,7 +30,7 @@ const Product = ({ product }) => {
                     </Link>
                 </h4>
                 {/* {price(product)} */}
-                <ProductPrice price = {product.price} />
+                <ProductPrice discountedPrice={product.sellingPrice} mrp={product.mrp} />
                 <ModuleProductRating value={product.rating} />
             </div>
         </div>

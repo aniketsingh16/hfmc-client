@@ -146,13 +146,14 @@ const ModuleProductActions = ({
 
     function handleAddItemToCart(e) {
         e.preventDefault();
-        addItem({ id: product.id, quantity: 1 }, cartItems, "cart");
+        addItem({ productID: product.productID, quantity: 1 }, cartItems, "cart");
+
         toggleDrawer(true);
     }
 
     function handleAddItemToWishlist(e) {
         e.preventDefault();
-        addItem({ id: product.id }, wishlistItems, "wishlist");
+        addItem({ productID: product.productID }, wishlistItems, "wishlist");
         const modal = Modal.success({
             centered: true,
             title: "Success!",

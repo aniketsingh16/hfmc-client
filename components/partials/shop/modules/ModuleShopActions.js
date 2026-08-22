@@ -44,10 +44,10 @@ const ModuleShopActions = () => {
     const swichersItemsView = layoutItems.map((item) => (
         <a
             className={`ps-shop__layout-switcher ${
-                item.id === selectedLayout.id ? "active" : ""
+                item.productID === selectedLayout.productID ? "active" : ""
             }`}
             onClick={(e) => handleSelecteLayout(e, item)}
-            key={item.id}>
+            key={item.productID}>
             <img src={item.image} alt={item.image} />
         </a>
     ));

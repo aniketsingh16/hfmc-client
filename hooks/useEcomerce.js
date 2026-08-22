@@ -348,15 +348,15 @@ export default function useEcomerce() {
     setLoading(true);
 
     if (payload && payload.length > 0) {
-        const idsToFind = payload.map((item) => item.id);
+        const idsToFind = payload.map((item) => item.productID);
         const responseData = allProducts.filter((product) =>
-            idsToFind.includes(product.id)
+            idsToFind.includes(product.productID)
         );
 
         if (responseData.length > 0) {
             if (group === "cart") {
                 const cartItemsWithQty = responseData.map((product) => {
-                    const payloadItem = payload.find((p) => p.id === product.id);
+                    const payloadItem = payload.find((p) => p.productID === product.productID);
                     return { ...product, quantity: payloadItem?.quantity ?? 1 };
                 });
                 setCartProducts(cartItemsWithQty);
@@ -385,7 +385,7 @@ export default function useEcomerce() {
         increaseQty: (payload, currentCart) => {
             if (!currentCart) return [];
             const cart = currentCart.map((item) =>
-                item.id === payload.id
+                item.productID === payload.productID
                     ? { ...item, quantity: item.quantity + 1 }
                     : item
             );
@@ -397,7 +397,7 @@ export default function useEcomerce() {
         decreaseQty: (payload, currentCart) => {
             if (!currentCart) return [];
             const cart = currentCart.map((item) =>
-                item.id === payload.id && item.quantity > 1
+                item.productID === payload.productID && item.quantity > 1
                     ? { ...item, quantity: item.quantity - 1 }
                     : item
             );
@@ -410,10 +410,10 @@ export default function useEcomerce() {
         addItem: (newItem, items, group) => {
             let newItems;
             if (items && items.length > 0) {
-                const existItem = items.find((item) => item.id === newItem.id);
+                const existItem = items.find((item) => item.productID === newItem.productID);
                 if (existItem) {
                     newItems = items.map((item) =>
-                        item.id === newItem.id && group === "cart"
+                        item.productID === newItem.productID && group === "cart"
                             ? { ...item, quantity: item.quantity + newItem.quantity }
                             : item
                     );
@@ -437,7 +437,7 @@ export default function useEcomerce() {
         },
 
         removeItem: (selectedItem, items, group) => {
-            const currentItems = items.filter((item) => item.id !== selectedItem.id);
+            const currentItems = items.filter((item) => item.productID !== selectedItem.productID);
 
             if (group === "cart") {
                 setCookie("cart", currentItems, { path: "/" });
