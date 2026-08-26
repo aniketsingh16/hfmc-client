@@ -4,13 +4,19 @@
         align-items: stretch;
     }
 
-    .slick-slide {
+        .slick-slide {
         height: auto;
+
+        // slick assigns each slide an inline width. As flex items they default
+        // to flex-shrink: 1, so on narrow viewports they compress and every
+        // card gets squeezed into the visible strip instead of overflowing.
+        flex: 0 0 auto;
 
         > div {
             height: 100%;
         }
     }
+
 
     .ps-carousel__item {
         height: 100%;
