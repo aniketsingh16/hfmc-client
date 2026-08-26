@@ -108,6 +108,12 @@
         &.empty {
             color: rgba($color-1st, 0.2);
         }
+                // The components render Font Awesome's outline star, not `.empty`, so
+        // that class never matched anything. Target the real one.
+        &.fa-star-o {
+            color: $color-orange-new;
+        }
+
     }
 
     .total {

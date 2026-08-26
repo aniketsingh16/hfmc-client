@@ -95,7 +95,7 @@ export async function POST(req) {
         // can't create two lines for the same product or a negative quantity.
         const requested = new Map();
         for (const line of cartItems) {
-            const id = String(line?.id ?? "").trim();
+            const id = String(line?.productID ?? "").trim();
             const qty = Number.parseInt(line?.quantity ?? 1, 10);
 
             if (!id) {
@@ -125,7 +125,8 @@ export async function POST(req) {
             .withConfig({ useCdn: false }) // CDN can be minutes stale; pricing can't be
             .fetch(PRODUCTS_BY_IDS, { ids });
 
-        const byId = new Map(products.map((p) => [p.id, p]));
+        const byId = new Map(products.map((p) => [p.productID, p]));
+
 
         const missing = ids.filter((id) => !byId.has(id));
         if (missing.length > 0) {

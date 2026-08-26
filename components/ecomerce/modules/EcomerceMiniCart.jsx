@@ -78,9 +78,9 @@ const EcomerceMiniCart = () => {
                         </div>
                     </div>
                     <div className="ps-cart__actions">
-                        <Link href="/shop/shopping-cart" className="ps-btn ps-btn--primary">
+                        {/* <Link href="/shop/shopping-cart" className="ps-btn ps-btn--primary">
                             View Cart
-                        </Link>
+                        </Link> */}
                         <Link href="/shop/cart" className="ps-btn ps-btn--orange">
                             Checkout
                         </Link>

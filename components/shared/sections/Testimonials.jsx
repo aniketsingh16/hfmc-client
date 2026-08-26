@@ -110,7 +110,8 @@ const containerSetting = {
 const Testimonials = ({ container = false, testimonials = [] }) => {
     const items = testimonials.map((item, index) => (
         <div className="ps-carousel__item" key={index}>
-            <TestimonialItem source={item} />
+            {/* <TestimonialItem source={item} /> */}
+            <TestimonialItem source={item}/>
         </div>
     ));
     if (!container) {

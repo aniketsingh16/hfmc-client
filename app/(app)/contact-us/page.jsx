@@ -1,3 +1,4 @@
+// import "./contact-us.scss";
 import React from "react";
 import Container from "@/components/layouts/Container";
 import BreadCrumb from "@/components/elements/BreadCrumb";
@@ -5,6 +6,8 @@ import SidebarShop from "@/components/shared/sidebar/SidebarShop";
 import Shop from "@/components/partials/shop/Shop";
 import PromotionSecureInformation from "@/components/shared/sections/PromotionSecureInformation";
 import FormContact from "@/components/shared/forms/FormContact";
+import ContactMap from "@/components/partials/pages/contact-us/ContactMap";
+
 const breadcrumb = [
     {
         id: 1,
@@ -97,7 +100,7 @@ const ContactUsScreen = () => {
                                         </ul>
                                     </div>
                                 </div>
-                                <div className="col-12 col-lg-8">
+                                {/* <div className="col-12 col-lg-8">
                                     <div className="ps-contact__map">
                                         
                                         <iframe
@@ -107,7 +110,11 @@ const ContactUsScreen = () => {
                                             allowFullScreen=""
                                             loading="lazy"></iframe>
                                     </div>
+                                </div> */}
+                                <div className="col-12 col-lg-8">
+                                    <ContactMap src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d101820.22578111451!2d73.77086803169173!3d18.487428407059706!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2ea86e286d8bb%3A0x87d0cdf3e94e01f1!2sHealthfirst%20Medicorp!5e0!3m2!1sen!2sin!4v1714852330606!5m2!1sen!2sin" />
                                 </div>
+
                             </div>
                             <FormContact />
                         </div>

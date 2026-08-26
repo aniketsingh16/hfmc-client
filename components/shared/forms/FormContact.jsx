@@ -194,25 +194,25 @@ const FormContact = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         // Sending email
-        try {
-            const response = await fetch('/api/send-email', {
-                method: 'POST',
-                headers: {
-                'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(formData)
-            });
+        // try {
+        //     const response = await fetch('/api/send-email', {
+        //         method: 'POST',
+        //         headers: {
+        //         'Content-Type': 'application/json'
+        //         },
+        //         body: JSON.stringify(formData)
+        //     });
         
-            const result = await response.json();
-            if (response.ok) {
-                console.log(result.message);
-            } else {
-                console.log(`Error: ${result.error}`);
-            }
-        } 
-        catch (error) {
-            console.log(`Error: ${error.message}`);
-        }
+        //     const result = await response.json();
+        //     if (response.ok) {
+        //         console.log(result.message);
+        //     } else {
+        //         console.log(`Error: ${result.error}`);
+        //     }
+        // } 
+        // catch (error) {
+        //     console.log(`Error: ${error.message}`);
+        // }
 
         // Save the submission to Neon DB via the new API route
         try {
@@ -249,7 +249,7 @@ const FormContact = () => {
         <form onSubmit={handleSubmit}>
         <div className="ps-form--contact">
             <h2 className="ps-form__title">
-            For enquiry related to Products
+            Join Us in Creating Something Great
             </h2>
             <div className="row">
                 <div className="col-12 col-md-4">
@@ -258,7 +258,7 @@ const FormContact = () => {
                             className="form-control ps-form__input"
                             type="text"
                             name="name"
-                            placeholder="Name"
+                            placeholder="Name*"
                             value={formData.name}
                             onChange={handleChange}
                             required
@@ -271,7 +271,7 @@ const FormContact = () => {
                             className="form-control ps-form__input"
                             type="email"
                             name="email"
-                            placeholder="Your E-mail"
+                            placeholder="Email*"
                             value={formData.email}
                             onChange={handleChange}
                             required
@@ -284,7 +284,7 @@ const FormContact = () => {
                             className="form-control ps-form__input"
                             type="text"
                             name="phone"
-                            placeholder="Phone"
+                            placeholder="Phone Number*"
                             value={formData.phone}
                             onChange={handleChange}
                             required
@@ -297,7 +297,7 @@ const FormContact = () => {
                             className="form-control ps-form__textarea"
                             rows="5"
                             name="enquiry"
-                            placeholder="Message"
+                            placeholder="Message*"
                             value={formData.enquiry}
                             onChange={handleChange}
                             required></textarea>
@@ -305,7 +305,7 @@ const FormContact = () => {
                 </div>
             </div>
             <div className="ps-form__submit">
-                <button className="ps-btn ps-btn--warning" type="submit">Send enquiry</button>
+                <button className="ps-btn ps-btn--warning" type="submit">Send Message</button>
                 {/* <Toaster position="bottom-center" richColors  /> */}
             </div>
         </div>

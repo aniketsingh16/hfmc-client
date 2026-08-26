@@ -1046,3 +1046,50 @@
     }
 }
 
+/* Contact page — skeleton behind the Google Maps embed.
+   The selector matches the theme's `.ps-contact .ps-contact__map`
+   (style.min.css:9922) so the padding reset below actually wins.
+
+   That theme rule sets padding-left: 20px. An absolutely-positioned ::before
+   is placed against the PADDING box while the iframe sits in the CONTENT box,
+   so the shimmer stuck out 20px to the left of the map and stayed visible.
+   The gutter is re-applied as margin, which moves the whole box instead. */
+.ps-contact .ps-contact__map {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #eef1f6;
+    padding-left: 0;
+
+    @media (min-width: 960px) {
+        margin-left: 20px;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            90deg,
+            #eef1f6 0%,
+            #f7f9fc 50%,
+            #eef1f6 100%
+        );
+        background-size: 200% 100%;
+        animation: ps-map-skeleton 1.4s ease-in-out infinite;
+    }
+
+    &.is-loaded::before {
+        display: none;
+    }
+
+    iframe {
+        position: relative;
+        z-index: 1;   // above the shimmer
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 450px;   // reserves the box so nothing shifts on load
+        border: 0;
+    }
+}

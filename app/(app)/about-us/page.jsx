@@ -7,8 +7,9 @@ import AboutInfo from "@/components/partials/pages/about-us/AboutInfo";
 // import AboutPromotion from "@/components/partials/pages/about-us/AboutPromotion";
 // import AboutProject from "@/components/partials/pages/about-us/AboutProject";
 import AboutVideo from "@/components/partials/pages/about-us/AboutVideo";
-// import Testimonials from "@/components/shared/sections/Testimonials";
+import Testimonials from "@/components/shared/sections/Testimonials";
 import Subscribe from "@/components/shared/sections/Subscribe";
+import BrandStrip from "@/components/shared/sections/BrandStrip";
 
 const breadcrumb = [
     {
@@ -44,6 +45,7 @@ const AboutUsScreen = () => {
                             {/* <AboutVideo /> */}
                         </div>
                         {/* <Testimonials /> */}
+                        <BrandStrip />
                         <Subscribe />
                     </div>
                 </div>
