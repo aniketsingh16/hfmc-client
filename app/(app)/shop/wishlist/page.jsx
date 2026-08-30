@@ -1,4 +1,6 @@
 "use client";
+
+import Link from "next/link";
 import React, { useEffect, useContext } from "react";
 import Container from "@/components/layouts/Container";
 import BreadCrumb from "@/components/elements/BreadCrumb";
@@ -37,9 +39,23 @@ export default function WishlistScreen() {
         if (loading) {
             wishListView = <SkeletonTable rows={1} />;
         } else {
-            wishListView = (
-                <Result status="warning" title="No product in your wishlist." />
+                wishListView = (
+                <div className="ps-empty-state">
+                    <span className="ps-empty-state__icon" aria-hidden="true">
+                        <i className="fa fa-heart-o" />
+                    </span>
+                    <h2 className="ps-empty-state__title">
+                        You haven&apos;t saved anything yet.
+                    </h2>
+                    <p className="ps-empty-state__text">
+                        Tap the heart on any product to keep it here for later.
+                    </p>
+                    <Link href="/" className="ps-btn ps-btn--warning">
+                        Browse products
+                    </Link>
+                </div>
             );
+
         }
     }
 

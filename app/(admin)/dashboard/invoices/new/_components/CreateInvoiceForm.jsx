@@ -203,14 +203,51 @@ export default function CreateInvoiceForm({
                 fullWidth
                 value={customerId}
                 onChange={(event) => setCustomerId(event.target.value)}
-                slotProps={{ select: { displayEmpty: true } }}
+                slotProps={{
+                  select: {
+                    displayEmpty: true,
+                    // Names repeat in this table, so the closed field carries the
+                    // email as well — otherwise you cannot tell which row is picked.
+                    renderValue: (value) => {
+                      if (!value) return <em>Select customer…</em>;
+                      const picked = customers.find(
+                        (c) => String(c.customerId) === value
+                      );
+                      if (!picked) return value;
+                      return (
+                        <Box component="span">
+                          {picked.name}
+                          {picked.email && (
+                            <Typography
+                              component="span"
+                              variant="body2"
+                              color="text.secondary"
+                              sx={{ ml: 1 }}
+                            >
+                              {picked.email}
+                            </Typography>
+                          )}
+                        </Box>
+                      );
+                    },
+                  },
+                }}
               >
                 <MenuItem value="">
                   <em>Select customer…</em>
                 </MenuItem>
                 {customers.map((c) => (
                   <MenuItem key={c.customerId} value={String(c.customerId)}>
-                    {c.name}
+                    {/* Email and id disambiguate the several customers who
+                        share a display name. */}
+                    <Box>
+                      <Typography variant="body2">{c.name}</Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {[c.email, c.phone, `#${c.customerId}`]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </Typography>
+                    </Box>
                   </MenuItem>
                 ))}
               </TextField>

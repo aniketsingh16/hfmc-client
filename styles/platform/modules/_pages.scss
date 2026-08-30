@@ -1093,3 +1093,76 @@
         border: 0;
     }
 }
+
+/* Neutral empty state — deliberately not an error or warning.
+   Named generically so the cart and search-results pages can reuse it. */
+.ps-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    // Bottom padding stays well under the top: .ps-page--inner already adds
+    // its own 80px below this, and the two stacking left a dead gap between
+    // the CTA and the trust bar.
+    padding: 70px 20px 24px;
+
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 96px;
+        height: 96px;
+        margin-bottom: 28px;
+        border-radius: 50%;
+        background: #f4f6fa;
+        color: #c3cbd9;
+        font-size: 38px;
+    }
+
+    &__title {
+        margin: 0 0 10px;
+        font-size: 22px;
+        color: #103178;
+        font-weight: 600;   // was 500
+    }
+
+
+    &__text {
+        margin: 0 0 28px;
+        max-width: 380px;
+        color: #93a0b8;
+    }
+
+    @media screen and (max-width: 575px) {
+        padding: 50px 20px 24px;
+
+        &__icon {
+            width: 76px;
+            height: 76px;
+            font-size: 30px;
+        }
+
+        &__title { font-size: 19px; }
+    }
+
+    // The mini-cart drawer is narrow, so the standing version is too tall.
+    &--compact {
+        padding: 40px 16px 24px;
+
+        .ps-empty-state__icon {
+            width: 68px;
+            height: 68px;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+
+        .ps-empty-state__title {
+            font-size: 18px;
+        }
+
+        .ps-empty-state__text {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+    }
+}

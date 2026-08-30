@@ -14,7 +14,10 @@ import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
 import Divider from "@mui/material/Divider";
 import LinearProgress from "@mui/material/LinearProgress";
+import Collapse from "@mui/material/Collapse";
+import ButtonBase from "@mui/material/ButtonBase";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
+import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 
 import {
   ORDER_STATUSES,
@@ -48,11 +51,99 @@ function DateChip({ date }) {
   );
 }
 
-export default function OrdersView({ orders, total, counts, status, search, sort }) {
+/**
+ * The expanded panel: what was actually bought, plus how the total was reached.
+ *
+ * Rows come from order_items, which snapshots name and price at purchase time —
+ * so this stays accurate even if the product is later renamed or removed.
+ */
+function OrderItemsPanel({ items, order }) {
+  if (!items || items.length === 0) {
+    return (
+      <Box sx={{ px: 3, pb: 2.5, pl: 11 }}>
+        <Typography variant="body2" color="text.secondary">
+          No line items were recorded for this order.
+        </Typography>
+      </Box>
+    );
+  }
+
+  const summary = [
+    ["Subtotal", order.subtotal],
+    ["Shipping", order.shippingFee],
+    ["Tax", order.tax],
+  ];
+
+  return (
+    <Box sx={{ px: 3, pb: 2.5, pl: 11 }}>
+      <Stack spacing={1.25}>
+        {items.map((item) => (
+          <Stack
+            key={item.productId}
+            direction="row"
+            alignItems="baseline"
+            spacing={2}
+          >
+            <Typography variant="body2" sx={{ flexGrow: 1, minWidth: 0 }}>
+              {item.productName}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
+              {item.quantity} × {moneyExact(item.unitPrice)}
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{ width: 120, textAlign: "right", whiteSpace: "nowrap" }}
+            >
+              {moneyExact(item.lineTotal)}
+            </Typography>
+          </Stack>
+        ))}
+      </Stack>
+
+      <Divider sx={{ my: 1.5 }} />
+
+      <Stack spacing={0.5}>
+        {summary.map(([label, value]) => (
+          <Stack key={label} direction="row" justifyContent="flex-end" spacing={2}>
+            <Typography variant="body2" color="text.secondary">
+              {label}
+            </Typography>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ width: 120, textAlign: "right" }}
+            >
+              {moneyExact(value)}
+            </Typography>
+          </Stack>
+        ))}
+        <Stack direction="row" justifyContent="flex-end" spacing={2}>
+          <Typography variant="subtitle2">Total</Typography>
+          <Typography variant="subtitle2" sx={{ width: 120, textAlign: "right" }}>
+            {moneyExact(order.total)}
+          </Typography>
+        </Stack>
+      </Stack>
+    </Box>
+  );
+}
+
+export default function OrdersView({ orders, itemsByOrder = {}, total, counts, status, search, sort }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const [searchDraft, setSearchDraft] = useState(search);
+  // Which rows are open. A Set rather than a single id so several orders can be
+  // compared side by side without collapsing each other.
+  const [expanded, setExpanded] = useState(() => new Set());
+
+  const toggleExpanded = (orderId) =>
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(orderId)) next.delete(orderId);
+      else next.add(orderId);
+      return next;
+    });
 
   // Keep the input in step when navigation changes the URL from elsewhere
   // (back button, a link), without fighting the user mid-keystroke.
@@ -142,35 +233,71 @@ export default function OrdersView({ orders, total, counts, status, search, sort
           </Typography>
         </Box>
       ) : (
-        orders.map((order, index) => (
-          <Box key={order.orderId}>
-            {index > 0 && <Divider />}
-            <Stack
-              direction="row"
-              alignItems="center"
-              spacing={2}
-              sx={{ px: 3, py: 2, transition: "background-color .15s ease", "&:hover": { backgroundColor: "grey.50" } }}
-            >
-              <DateChip date={order.createdAt} />
+        orders.map((order, index) => {
+          const items = itemsByOrder[order.orderId] ?? [];
+          const isOpen = expanded.has(order.orderId);
+          const units = items.reduce((sum, item) => sum + item.quantity, 0);
 
-              <Stack sx={{ flexGrow: 1, minWidth: 0 }} spacing={0.25}>
-                <Typography variant="subtitle2" noWrap>
-                  {order.orderNumber}
-                </Typography>
-                <Typography variant="body2" color="text.secondary" noWrap>
-                  {order.customerName} · {moneyExact(order.total)}
-                </Typography>
-              </Stack>
+          return (
+            <Box key={order.orderId}>
+              {index > 0 && <Divider />}
+              <ButtonBase
+                onClick={() => toggleExpanded(order.orderId)}
+                aria-expanded={isOpen}
+                aria-label={`Products in order ${order.orderNumber}`}
+                sx={{
+                  width: "100%",
+                  textAlign: "left",
+                  display: "block",
+                  transition: "background-color .15s ease",
+                  "&:hover": { backgroundColor: "grey.50" },
+                }}
+              >
+                <Stack direction="row" alignItems="center" spacing={2} sx={{ px: 3, py: 2 }}>
+                  <DateChip date={order.createdAt} />
 
-              <Chip
-                size="small"
-                label={STATUS_LABEL[order.status] ?? order.status}
-                color={STATUS_INTENT[order.status] ?? "default"}
-                variant="outlined"
-              />
-            </Stack>
-          </Box>
-        ))
+                  <Stack sx={{ flexGrow: 1, minWidth: 0 }} spacing={0.25}>
+                    <Typography variant="subtitle2" noWrap>
+                      {order.orderNumber}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" noWrap>
+                      {order.customerName} · {moneyExact(order.total)}
+                    </Typography>
+                    {/* The hint that makes the row worth clicking. */}
+                    <Typography variant="caption" color="text.secondary" noWrap>
+                      {items.length === 0
+                        ? "No items recorded"
+                        : `${items.length} ${items.length === 1 ? "product" : "products"} · ${units} ${
+                            units === 1 ? "unit" : "units"
+                          }`}
+                    </Typography>
+                  </Stack>
+
+                  <Chip
+                    size="small"
+                    label={STATUS_LABEL[order.status] ?? order.status}
+                    color={STATUS_INTENT[order.status] ?? "default"}
+                    variant="outlined"
+                  />
+
+                  <ExpandMoreRoundedIcon
+                    fontSize="small"
+                    sx={{
+                      color: "text.secondary",
+                      flexShrink: 0,
+                      transition: "transform .2s ease",
+                      transform: isOpen ? "rotate(180deg)" : "none",
+                    }}
+                  />
+                </Stack>
+              </ButtonBase>
+
+              <Collapse in={isOpen} unmountOnExit>
+                <OrderItemsPanel items={items} order={order} />
+              </Collapse>
+            </Box>
+          );
+        })
       )}
     </Card>
   );

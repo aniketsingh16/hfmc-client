@@ -631,7 +631,7 @@ header {
       text-align: center;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border-bottom: 0 none;
+      border-bottom: 1px solid $color-gray-light;
       height: 70px;
       padding: 0 16px;
       align-items: center;

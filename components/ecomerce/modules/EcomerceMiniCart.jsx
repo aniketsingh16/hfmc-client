@@ -33,9 +33,14 @@ const EcomerceMiniCart = () => {
         removeItems("cart");
     }
 
+    // `products` loads asynchronously from Sanity, so it must be a dependency:
+    // without it this ran once against an empty catalogue and never re-resolved,
+    // leaving the drawer blank even when the cart had items.
     useEffect(() => {
-        getProducts(cartItems, products, "cart");
-    }, [cartItems]);
+        if (products?.length > 0) {
+            getProducts(cartItems ?? [], products, "cart");
+        }
+    }, [cartItems, products]);
 
     // View
     let cartItemsView, cartActionsView, cartQuantityView, cartAmountView;
@@ -88,18 +93,29 @@ const EcomerceMiniCart = () => {
                 </>
             );
         } else {
-            cartItemsView = (
+                cartItemsView = (
                 <div className="ps-cart__items">
-                    <Alert message="Cart empty!" type="warning" />
+                    <div className="ps-empty-state ps-empty-state--compact">
+                        <span className="ps-empty-state__icon" aria-hidden="true">
+                            <i className="icon-cart" />
+                        </span>
+                        <h2 className="ps-empty-state__title">
+                            Your cart is empty
+                        </h2>
+                        <p className="ps-empty-state__text">
+                            Looks like you haven&apos;t made your choice yet.
+                        </p>
+                    </div>
                 </div>
             );
+
             cartActionsView = (
                 <>
                     <Link
-                        href="/shop"
+                        href="/products"
                         className="ps-btn ps-btn--primary"
                         onClick={(e) => handleCloseDrawer(e)}>
-                        Back to shop
+                        Back to Products
                     </Link>
                 </>
             );
@@ -109,7 +125,7 @@ const EcomerceMiniCart = () => {
         <div className="ps-cart--simple">
             <div className="ps-cart__header">
                 <h3>
-                    Shopping Cart <sup>({cartQuantityView ? cartQuantityView : 0 })</sup>
+                    Cart <sup>({cartQuantityView ? cartQuantityView : 0 })</sup>
                 </h3>
             </div>
             <div className="ps-cart__content">

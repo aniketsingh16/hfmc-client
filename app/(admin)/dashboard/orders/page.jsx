@@ -1,7 +1,7 @@
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
-import { getOrders, getStatusBreakdown } from "../../_lib/queries";
+import { getOrders, getStatusBreakdown, getOrderItemsByOrder } from "../../_lib/queries";
 import OrdersView from "./_components/OrdersView";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +18,10 @@ export default async function OrdersPage({ searchParams }) {
     getStatusBreakdown(),
   ]);
 
+  // Fetched for the whole page in one query so expanding a row is instant and
+  // needs no extra round trip.
+  const itemsByOrder = await getOrderItemsByOrder(rows.map((r) => r.orderId));
+
   const allCount = Object.values(counts).reduce((sum, n) => sum + n, 0);
 
   return (
@@ -31,6 +35,7 @@ export default async function OrdersPage({ searchParams }) {
 
       <OrdersView
         orders={rows}
+        itemsByOrder={itemsByOrder}
         total={allCount}
         counts={counts}
         status={status}

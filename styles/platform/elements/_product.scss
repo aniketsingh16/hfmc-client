@@ -347,10 +347,10 @@
     @media screen and (max-width: 480px) {
 
         &__price {
-            font-size: 16px;
+            font-size: 12px;
 
             del {
-                font-size: 14px;
+                font-size: 10px;
             }
         }
     }
@@ -681,6 +681,8 @@
             font-size: 14px;
         }
     }
+
+
 
     .ps-product__remove-item {
         color: $color-1st;

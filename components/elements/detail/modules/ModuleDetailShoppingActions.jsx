@@ -119,13 +119,16 @@ const ModuleDetailShoppingActions = ({ product, cart }) => {
 
     const handleAddItemToCart = (e) => {
         e.preventDefault();
-        addItem({ id: product.id, quantity: 1 }, cartItems, "cart");
+        // `productID` is the field the catalogue actually uses — writing `id`
+        // here stored an entry nothing could resolve, so the badge counted it
+        // but the cart and drawer both came up empty.
+        addItem({ productID: product.productID, quantity }, cartItems, "cart");
         toggleDrawer(true);
     };
 
     const handleAddItemToWishlist = (e) => {
         e.preventDefault();
-        addItem({ id: product.id }, wishlistItems, "wishlist");
+        addItem({ productID: product.productID }, wishlistItems, "wishlist");
         const modal = Modal.success({
             centered: true,
             title: "Success!",

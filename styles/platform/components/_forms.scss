@@ -108,6 +108,12 @@
 
     .ps-form__submit {
         margin-top: 12px;
+
+        // Square off the pill shape .ps-btn sets globally (border-radius: 50px)
+        // so the submit button matches the 6px corners of the fields above it.
+        .ps-btn {
+            border-radius: 6px;
+        }
     }
 }
 
@@ -116,4 +122,34 @@
     .ps-form--contact {
         margin-top: 40px;
     }
+}
+
+// Inline field error, replacing the browser's native validation bubble.
+// Values match .ps-checkout-form__error in app/(app)/shop/cart/checkout.scss so
+// the two read as one treatment; kept generic here (no text-align, no width) so
+// it can be reused by the other forms without fighting their layouts.
+.ps-form__error {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #e0507a;
+}
+
+// The newsletter band is centre-aligned, so its error needs to be too.
+//
+// It is also taken out of flow: as a block element it grew the form when it
+// appeared and pushed the footer down, so the whole band jumped on a failed
+// submit. Absolute keeps the layout perfectly still — the same way the native
+// validation bubble it replaces floated over the page rather than displacing it.
+.ps-section--newsletter .ps-section__content form {
+    position: relative;
+}
+
+.ps-section--newsletter .ps-form__error {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 8px;
+    text-align: center;
 }

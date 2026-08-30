@@ -1,3 +1,9 @@
+^^  CSS Sizing
+≤480 — phones
+≤768 — phones + small tablets
+≤992 — tablets
+≤1200 — small laptops
+
 ^^ ps-loaded issue.
     useEffect(() => {
         setTimeout(function () {

@@ -116,6 +116,9 @@ export async function getOrders({
     SELECT
       o.order_id,
       o.order_number,
+      o.subtotal,
+      o.shipping_fee,
+      o.tax,
       o.total,
       o.currency,
       o.status,
@@ -145,6 +148,9 @@ export async function getOrders({
     rows: rows.map((r) => ({
       orderId: Number(r.order_id),
       orderNumber: r.order_number,
+      subtotal: Number(r.subtotal),
+      shippingFee: Number(r.shipping_fee),
+      tax: Number(r.tax),
       total: Number(r.total),
       currency: r.currency,
       status: r.status,
@@ -155,6 +161,50 @@ export async function getOrders({
     })),
     total: Number(count),
   };
+}
+
+/**
+ * Line items for a page of orders, keyed by order id.
+ *
+ * One query for the whole page rather than one per row — the orders list shows
+ * up to 50 at a time, and 50 round trips to Neon would dominate the response.
+ * Uses idx_order_items_order.
+ *
+ * Names and prices come from order_items, not Sanity: they are snapshots taken
+ * at purchase time, so a product renamed or repriced later (or deleted from the
+ * catalogue entirely) still shows what was actually bought.
+ *
+ * @param {number[]} orderIds
+ * @returns {Promise<Record<number, Array<{...}>>>}
+ */
+export async function getOrderItemsByOrder(orderIds) {
+  if (!orderIds || orderIds.length === 0) return {};
+
+  const rows = await sql`
+    SELECT
+      oi.order_id,
+      oi.product_id,
+      oi.product_name,
+      oi.unit_price,
+      oi.quantity,
+      oi.line_total
+    FROM order_items oi
+    WHERE oi.order_id = ANY(${orderIds}::bigint[])
+    ORDER BY oi.order_id, oi.line_total DESC
+  `;
+
+  const byOrder = {};
+  for (const r of rows) {
+    const key = Number(r.order_id);
+    (byOrder[key] ??= []).push({
+      productId: r.product_id,
+      productName: r.product_name,
+      unitPrice: Number(r.unit_price),
+      quantity: Number(r.quantity),
+      lineTotal: Number(r.line_total),
+    });
+  }
+  return byOrder;
 }
 
 // --------------------------------------------------------------- customers

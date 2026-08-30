@@ -128,6 +128,7 @@
 
 import React, { useState } from "react";
 import { Modal } from "antd";
+import { toast } from "sonner";
 import useEcomerce from "@/hooks/useEcomerce";
 import { useAppStore } from "@/store/Zustand/useAppStore";
 import { useEcommerceStore } from "@/store/Zustand/useEcommerceStore";
@@ -151,15 +152,19 @@ const ModuleProductActions = ({
         toggleDrawer(true);
     }
 
-    function handleAddItemToWishlist(e) {
+        function handleAddItemToWishlist(e) {
         e.preventDefault();
+
+        const alreadySaved = wishlistItems?.some(
+            (item) => item.productID === product.productID
+        );
+
         addItem({ productID: product.productID }, wishlistItems, "wishlist");
-        const modal = Modal.success({
-            centered: true,
-            title: "Success!",
-            content: `This item has been added to your wishlist`,
-        });
-        modal.update;
+
+        toast.success(
+            alreadySaved ? `Product "${product.name}" is already in your wishlist` : `Product "${product.name}" Added to your wishlist`,
+            { id: `wishlist-${product.productID}` }
+        );
     }
 
     function handleShowQuickView(e) {
@@ -195,7 +200,7 @@ const ModuleProductActions = ({
                         className="ps-product__action"
                         title="Add to cart"
                         onClick={(e) => handleAddItemToCart(e)}>
-                        <i className="fa fa-shopping-cart"></i>
+                        <i className="icon-cart" />
                     </a>
                 </div>
                 <Modal

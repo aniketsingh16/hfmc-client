@@ -65,14 +65,14 @@ const Testimonials = ({ testimonials = [] }) => {
     const slidesToShow = useSlidesToShow();
 
     if (!testimonials.length) return null;
-
+ 
     return (
         <section
             className="ps-section--reviews ps-testimonials"
             style={{ backgroundImage: `url('/static/img/roundbg.png')` }}>
             <h3 className="ps-section__title">
                 <img src="/static/img/quote-icon.png" alt="" />
-                Latest reviews
+                What Our Clients Are Saying
             </h3>
             <div className="ps-section__content">
                 <div className="container">

@@ -27,7 +27,7 @@ const breadcrumb = [
 const AboutUsScreen = () => {
     return (
         <Container title="About Us">
-            <main className="ps-page ps-page--inner">
+            <main className="ps-page ps-page--inner ps-page--about">
                 
                     <div className="container">
                         <BreadCrumb breacrumb={breadcrumb} />

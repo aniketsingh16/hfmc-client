@@ -200,7 +200,7 @@ const NavigationBottom = ({ classes, isActive = true }) => {
                             <UserButton.MenuItems>
                                 <UserButton.Link
                                     label="My Orders"
-                                    labelIcon={<i className="fa fa-shopping-bag" />}
+                                    labelIcon={<i className="icon-cart" />}
                                     href="/orders"
                                 />
                             </UserButton.MenuItems>
@@ -238,7 +238,7 @@ const NavigationBottom = ({ classes, isActive = true }) => {
                         activeClassName="active"
                         href="/shop/cart">
                         <a className="navigation__item cart">
-                            <i className="icon-bag2"></i>
+                            <i className="icon-cart" />
                             <span>{cartTotal ? cartTotal : "0"}</span>
                         </a>
                     </ActiveLink>

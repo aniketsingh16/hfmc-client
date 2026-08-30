@@ -49,9 +49,30 @@ $about-story-shift:  -12px;
     font-style: italic;
 }
 
+// The shared `.ps-page--inner` rule in the platform theme gives every inner
+// page padding-bottom: 40/60/80px. This page ends on the <Subscribe /> band,
+// which sits directly above the footer's trust bar and needs far less
+// separation than a page ending in body copy.
+//
+// Scoped to `.ps-page--about` — a class set only on this page's <main>. The
+// homepage is <main id="homepage-one"> and carries neither `ps-page--inner`
+// nor `ps-page--about`, so it cannot match this. The compound selector also
+// out-specifies the platform rule's media-query variants, so one declaration
+// covers every breakpoint.
+.ps-page--inner.ps-page--about {
+    padding-bottom: 0;
+    // Padding bottomed out at 0, so this pulls the footer up into the
+    // newsletter section's own trailing whitespace. Scoped to this page's
+    // <main>, so the overlap cannot reach the homepage or any other page.
+    margin-bottom: -15px;
+}
+
 .ps-about {
     // ------------------------------------------------------------ rhythm
-    padding-bottom: $about-gap;
+    // Zero, not $about-gap: <Subscribe /> is the last child here, and the rule
+    // above already provides the page's bottom breathing room. The two used to
+    // stack into ~120px of dead space under the newsletter form.
+    padding-bottom: 0;
 
     // The page stacks: intro → director → values → video → subscribe.
     // A single owl selector keeps spacing consistent without every child

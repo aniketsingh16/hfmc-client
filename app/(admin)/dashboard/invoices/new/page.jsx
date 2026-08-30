@@ -12,10 +12,10 @@ import CreateInvoiceForm from "./_components/CreateInvoiceForm";
 export const dynamic = "force-dynamic";
 
 // Sanity is the product catalogue; Neon holds customers. The picker needs both.
-const PRODUCTS_QUERY = `*[_type == "allProducts"] | order(item asc) {
-  id,
-  item,
-  price,
+const PRODUCTS_QUERY = `*[_type == "allProducts"] | order(name asc) {
+  productID,
+  name,
+  sellingPrice,
   company
 }`;
 
